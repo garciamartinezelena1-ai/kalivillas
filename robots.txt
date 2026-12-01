@@ -1,0 +1,23 @@
+# Kali Villas · https://kalivillasph.com
+User-agent: *
+Allow: /
+
+# Buscadores de IA: permitidos a propósito (GEO)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://kalivillasph.com/sitemap.xml
