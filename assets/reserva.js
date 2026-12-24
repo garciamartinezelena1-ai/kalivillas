@@ -84,8 +84,8 @@
   // ---- estilos ----
   var CSS = '#kvb{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Manrope,system-ui,sans-serif;color:#232219;-webkit-font-smoothing:antialiased}#kvb[hidden]{display:none}' +
     '#kvb *{box-sizing:border-box}#kvb button{font-family:inherit}' +
-    '.kvb-bd{position:absolute;inset:0;background:rgba(28,20,14,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:kvbF .35s both}' +
-    '.kvb-sheet{position:relative;width:min(1140px,100%);height:min(780px,100%);display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);border-radius:30px;overflow:hidden;background:#EDE6D6;box-shadow:0 50px 120px -30px rgba(0,0,0,.7);animation:kvbU .55s cubic-bezier(.16,1,.3,1) both}' +
+    '.kvb-bd{position:absolute;inset:0;background:rgba(28,20,14,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}#kvb.kvb-first .kvb-bd{animation:kvbF .35s both}' +
+    '.kvb-sheet{position:relative;width:min(1140px,100%);height:min(780px,100%);display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);border-radius:30px;overflow:hidden;background:#EDE6D6;box-shadow:0 50px 120px -30px rgba(0,0,0,.7)}#kvb.kvb-first .kvb-sheet{animation:kvbU .55s cubic-bezier(.16,1,.3,1) both}' +
     '@keyframes kvbF{from{opacity:0}to{opacity:1}}@keyframes kvbU{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:none}}' +
     '.kvb-side{position:relative;color:#EDE6D6;background:#232219 center/cover no-repeat;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(26px,3vw,44px);transition:background-image .4s}' +
     '.kvb-side:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,30,20,.55) 0%,rgba(46,30,20,.35) 40%,rgba(35,34,25,.92) 100%)}.kvb-side>*{position:relative}' +
@@ -153,7 +153,9 @@
     lastFocus = document.activeElement; st.open = true; root.hidden = false;
     document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';
     st.done = null; st.hint = '';
+    root.classList.add('kvb-first'); clearTimeout(st.firstT); st.firstT = setTimeout(function () { root.classList.remove('kvb-first'); }, 900);
     root.innerHTML = '<div class="kvb-bd"></div><div class="kvb-sheet"><div class="kvb-main"><div class="kvb-body"><p class="kvb-load">' + t('loading') + '</p></div></div></div>';
+    st.lastStep = null;
     load().then(function () {
       if (villa && st.P.villas[villa]) { st.villa = villa; st.blocked = blockedSet(villa); st.start = st.end = null; st.step = 2; }
       else if (!st.villa) st.step = 1;
@@ -200,8 +202,10 @@
       body = '<h3 class="kvb-t">' + t('t3') + '</h3>' + summaryHtml(tt) + formHtml();
       foot = '<button class="kvb-btn ghost" data-a="back">' + t('back') + '</button><span></span>';
     }
-    root.innerHTML = '<div class="kvb-bd"></div><div class="kvb-sheet">' + sideHtml() + '<div class="kvb-main"><div class="kvb-top">' + (st.done ? '<span></span>' : stepsHtml()) +
-      '<button class="kvb-x" data-a="close" aria-label="' + t('close') + '">×</button></div><div class="kvb-body">' + body + '</div>' + (foot && !st.done ? '<div class="kvb-foot">' + foot + '</div>' : '') + '</div></div>';
+    var sheet = root.querySelector('.kvb-sheet'), ob = root.querySelector('.kvb-body'), keep = ob && st.lastStep === st.step + (st.done ? 'd' : '') ? ob.scrollTop : 0;
+    sheet.innerHTML = sideHtml() + '<div class="kvb-main"><div class="kvb-top">' + (st.done ? '<span></span>' : stepsHtml()) +
+      '<button class="kvb-x" data-a="close" aria-label="' + t('close') + '">×</button></div><div class="kvb-body">' + body + '</div>' + (foot && !st.done ? '<div class="kvb-foot">' + foot + '</div>' : '') + '</div>';
+    var nb = root.querySelector('.kvb-body'); if (nb && keep) nb.scrollTop = keep; st.lastStep = st.step + (st.done ? 'd' : '');
     root.setAttribute('aria-label', t('kicker') + ' · Kali Villas');
     wire();
   }
