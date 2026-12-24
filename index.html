@@ -97,6 +97,7 @@
   #kvTrack>header,#kvTrack>section,#kvTrack>footer{height:100vh;flex:none;position:relative;width:100vw;display:flex;flex-direction:column;justify-content:safe center;overflow-x:hidden;overflow-y:auto}
   #kvTrack>[data-flow]{width:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(14px,1.6vw,26px);overflow:visible}
   #kvTrack>footer{width:auto;flex-direction:row;overflow:visible}
+  /*kvFooterFix*/@media(min-width:821px){#kvTrack>footer{width:100vw;flex-direction:column;flex-wrap:nowrap!important;align-items:flex-start!important;justify-content:flex-end!important;gap:22px!important;padding:40px clamp(30px,6vw,100px) 64px!important}#kvTrack>footer nav{max-width:1100px}#kvTrack>footer nav a{font-size:13px}}
   #kvProg{position:fixed;left:0;bottom:0;height:3px;width:100%;background:rgba(46,30,20,.14);z-index:55}
   #kvProg>i{display:block;height:100%;width:0;background:#A24E2C;transition:width .1s linear}
   @media (min-width:821px) and (max-height:680px){

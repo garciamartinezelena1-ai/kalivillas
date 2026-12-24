@@ -360,6 +360,11 @@ def patch_home():
                'background:#A24E2C;color:#EDE6D6;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-radius:100px">Reservar ahora · −10 %</a>\n')
         s = s.replace(anchor, anchor + btn)
         s = s.replace("'Reservar tu estancia':'Book your stay',", "'Reservar tu estancia':'Book your stay','Reservar ahora · −10 %':'Book now · 10% off',", 1)
+    import re as _re
+    s = _re.sub(r"\n  /\*kvFooterFix\*/@media.*?\}\}", "", s, flags=_re.S)  # idempotente
+    if "kvFooterFix" not in s:
+        s = s.replace("#kvTrack>footer{width:auto;flex-direction:row;overflow:visible}",
+            "#kvTrack>footer{width:auto;flex-direction:row;overflow:visible}\n  /*kvFooterFix*/@media(min-width:821px){#kvTrack>footer{width:100vw;flex-direction:column;flex-wrap:nowrap!important;align-items:flex-start!important;justify-content:flex-end!important;gap:22px!important;padding:40px clamp(30px,6vw,100px) 64px!important}#kvTrack>footer nav{max-width:1100px}#kvTrack>footer nav a{font-size:13px}}", 1)
     if "assets/nav.js" not in s:
         s = s.replace("</body>", '<script src="/assets/nav.js" defer></script>\n</body>', 1)
     if "assets/reserva.js" not in s:
