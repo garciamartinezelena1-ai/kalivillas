@@ -2,7 +2,7 @@
   "currency": "PHP",
   "symbol": "₱",
   "discount": 0.1,
-  "deposit": 0.5,
+  "deposit": 1,
   "villas": {
     "kali": {
       "name": "Bahay Kali",
@@ -42,5 +42,5 @@
       "url": "https://www.paypal.com/qrcodes/p2pqrc/C5BYZPXTPF97J"
     }
   ],
-  "_payLinks_ayuda": "Enlaces para que el cliente pague el 50 %. PayPal: https://www.paypal.me/TUUSUARIO/{amount}{currency}  ·  Revolut: https://revolut.me/TUTAG . Si dejas url vacío, ese botón no sale."
+  "_payLinks_ayuda": "Enlaces de pago del cliente (importe total). PayPal: https://www.paypal.me/TUUSUARIO/{amount}{currency}. Si dejas url vacío, ese botón no sale."
 }

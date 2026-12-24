@@ -8,33 +8,33 @@
   var WA = 'https://wa.me/34685387928';
   var T = {
     en: {
-      kicker: 'Direct booking', h_a: 'Your hideaway', h_b: 'awaits.', perk1: '10% less than on Airbnb', perk2: 'Pay 50% now, 50% on arrival', perk3: 'We reply personally',
+      kicker: 'Direct booking', h_a: 'Your hideaway', h_b: 'awaits.', perk1: '10% less than on Airbnb', perk2: 'Pay online and secure your dates', perk3: 'We reply personally',
       s1: 'Villa', s2: 'Dates', s3: 'Pay', t1: 'Choose your villa', t2: 'Choose your dates', t3: 'Your details',
       guests2: '2 guests', studio: 'Studio villa', onebr: 'One-bedroom villa', night: 'night', nights: 'nights', from: 'from', vs: '−{d}% vs Airbnb',
       back: 'Back', next: 'Continue', close: 'Close', pick_villa: 'Choose a villa to continue.', pick_dates: 'Pick your check-in date, then your check-out date.', pick_out: 'Check-in {d}. Now pick your check-out.',
       busy_range: 'Those dates include nights that are not available.', dow: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], prev: 'Previous month', nextm: 'Next month',
-      l_sel: 'Your stay', l_busy: 'Not available', subtotal: 'Regular price · {n}', disc: 'Direct booking discount ({d}%)', total: 'Total', now: 'Pay now (50%)', later: 'On arrival',
+      l_sel: 'Your stay', l_busy: 'Not available', subtotal: 'Regular price · {n}', disc: 'Direct booking discount ({d}%)', total: 'Total', now: 'Pay now', later: 'On arrival',
       name: 'Full name', email: 'Email', wa: 'WhatsApp (optional)', guests: 'Guests', msg: 'Anything we should know? (optional)', g1: '1 guest', g2: '2 guests',
-      pay_h: 'Pay your deposit now', pay_p: 'Secure payment with PayPal or card. We confirm your booking personally by email.', or: 'or', req: 'Send request without paying now', send: 'Send booking request',
+      pay_h: 'Pay now', pay_p: 'Secure payment with PayPal or card. We confirm your booking personally by email.', or: 'or', req: 'Send request without paying now', send: 'Send booking request',
       req_note: 'We confirm availability and send you the payment details. You pay nothing until we confirm.', sending: 'Sending…', fill: 'Please complete your name and a valid email.',
       ok_h: 'Request received', ok_p: 'Thank you! We will reply personally, usually within a day, to confirm your dates and send the payment details.',
-      paid_h: 'Deposit received', paid_p: 'Thank you! Your payment went through. We will confirm your booking personally by email very soon.', ok_wa: 'Chat on WhatsApp', done: 'Done', wait_h: 'One last step: complete your payment', wait_p: 'We opened PayPal in a new tab. Your dates are NOT reserved yet: they are reserved once your {a} deposit is paid and we confirm by email.', wait_btn: 'Open PayPal to pay {a}', wait_note: 'If you already paid, you do not need to do anything else: we will confirm your booking by email.', pay_now: 'Pay {a} now · PayPal or card', pay_note: 'You will pay on PayPal’s secure page, with or without a PayPal account. We confirm your dates personally by email.', pay_opt: 'Want to secure your dates now?', pay_opt_p: 'Optional: pay your 50% deposit of {a} here. We will confirm availability by email; if the dates are no longer available we will refund you in full.', pay_with: 'Pay {a} with {m}', pay_ref: 'Add your name and dates in the payment note.', pay_type: 'On the PayPal page, type the amount: {a}.',
+      paid_h: 'Payment received', paid_p: 'Thank you! Your payment went through. We will confirm your booking personally by email very soon.', ok_wa: 'Chat on WhatsApp', done: 'Done', wait_h: 'One last step: complete your payment', wait_p: 'We opened PayPal in a new tab. Your dates are NOT reserved yet: they are reserved once your payment of {a} is received and we confirm by email.', wait_btn: 'Open PayPal to pay {a}', wait_note: 'If you already paid, you do not need to do anything else: we will confirm your booking by email.', price_when: 'Price shown when you choose your dates', pay_now: 'Pay {a} now · PayPal or card', pay_note: 'You will pay on PayPal’s secure page, with or without a PayPal account. We confirm your dates personally by email.', pay_opt: 'Want to secure your dates now?', pay_opt_p: 'Optional: pay the total of {a} here. We will confirm availability by email; if the dates are no longer available we will refund you in full.', pay_with: 'Pay {a} with {m}', pay_ref: 'Add your name and dates in the payment note.', pay_type: 'On the PayPal page, type the amount: {a}.',
       err: 'We could not send your request. Please try again or message us on WhatsApp.', payerr: 'The payment did not go through. You have not been charged. Please try again or message us on WhatsApp.',
       load_err: 'We could not load the calendar. Please message us on WhatsApp to book.', wa_msg: 'Hi! I would like to book {v} from {a} to {b}.', fine: 'We only use your details to reply to you.',
       loading: 'Loading calendar…'
     },
     es: {
-      kicker: 'Reserva directa', h_a: 'Tu refugio', h_b: 'te espera.', perk1: '10 % menos que en Airbnb', perk2: 'Pagas 50 % ahora y 50 % al llegar', perk3: 'Te respondemos personalmente',
+      kicker: 'Reserva directa', h_a: 'Tu refugio', h_b: 'te espera.', perk1: '10 % menos que en Airbnb', perk2: 'Pagas online y aseguras tus fechas', perk3: 'Te respondemos personalmente',
       s1: 'Villa', s2: 'Fechas', s3: 'Pago', t1: 'Elige tu villa', t2: 'Elige tus fechas', t3: 'Tus datos',
       guests2: '2 huéspedes', studio: 'Villa estudio', onebr: 'Villa de un dormitorio', night: 'noche', nights: 'noches', from: 'desde', vs: '−{d} % vs Airbnb',
       back: 'Atrás', next: 'Continuar', close: 'Cerrar', pick_villa: 'Elige una villa para continuar.', pick_dates: 'Elige el día de entrada y luego el de salida.', pick_out: 'Entrada el {d}. Ahora elige la salida.',
       busy_range: 'Esas fechas incluyen noches no disponibles.', dow: ['L', 'M', 'X', 'J', 'V', 'S', 'D'], prev: 'Mes anterior', nextm: 'Mes siguiente',
-      l_sel: 'Tu estancia', l_busy: 'No disponible', subtotal: 'Precio normal · {n}', disc: 'Descuento reserva directa ({d} %)', total: 'Total', now: 'Pagas ahora (50 %)', later: 'Al llegar',
+      l_sel: 'Tu estancia', l_busy: 'No disponible', subtotal: 'Precio normal · {n}', disc: 'Descuento reserva directa ({d} %)', total: 'Total', now: 'Pagas ahora', later: 'Al llegar',
       name: 'Nombre completo', email: 'Email', wa: 'WhatsApp (opcional)', guests: 'Huéspedes', msg: '¿Algo que debamos saber? (opcional)', g1: '1 huésped', g2: '2 huéspedes',
-      pay_h: 'Paga ahora tu depósito', pay_p: 'Pago seguro con PayPal o tarjeta. Confirmamos tu reserva personalmente por email.', or: 'o', req: 'Enviar solicitud sin pagar ahora', send: 'Enviar solicitud de reserva',
+      pay_h: 'Paga ahora', pay_p: 'Pago seguro con PayPal o tarjeta. Confirmamos tu reserva personalmente por email.', or: 'o', req: 'Enviar solicitud sin pagar ahora', send: 'Enviar solicitud de reserva',
       req_note: 'Confirmamos la disponibilidad y te enviamos los datos de pago. No pagas nada hasta que confirmemos.', sending: 'Enviando…', fill: 'Completa tu nombre y un email válido.',
       ok_h: 'Solicitud recibida', ok_p: '¡Gracias! Te responderemos personalmente, normalmente en un día, para confirmar tus fechas y enviarte los datos de pago.',
-      paid_h: 'Depósito recibido', paid_p: '¡Gracias! Tu pago se ha realizado. Confirmaremos tu reserva personalmente por email muy pronto.', ok_wa: 'Escribir por WhatsApp', done: 'Listo', wait_h: 'Último paso: completa tu pago', wait_p: 'Hemos abierto PayPal en otra pestaña. Tus fechas AÚN NO están reservadas: se reservan cuando se paga el depósito de {a} y te lo confirmamos por email.', wait_btn: 'Abrir PayPal para pagar {a}', wait_note: 'Si ya has pagado, no tienes que hacer nada más: te confirmaremos la reserva por email.', pay_now: 'Pagar {a} ahora · PayPal o tarjeta', pay_note: 'Pagarás en la página segura de PayPal, con o sin cuenta de PayPal. Confirmamos tus fechas personalmente por email.', pay_opt: '¿Quieres asegurar tus fechas ya?', pay_opt_p: 'Opcional: paga aquí tu depósito del 50 % ({a}). Confirmaremos la disponibilidad por email; si las fechas ya no estuvieran libres, te devolvemos el importe completo.', pay_with: 'Pagar {a} con {m}', pay_ref: 'Indica tu nombre y las fechas en la nota del pago.', pay_type: 'En la página de PayPal, escribe el importe: {a}.',
+      paid_h: 'Pago recibido', paid_p: '¡Gracias! Tu pago se ha realizado. Confirmaremos tu reserva personalmente por email muy pronto.', ok_wa: 'Escribir por WhatsApp', done: 'Listo', wait_h: 'Último paso: completa tu pago', wait_p: 'Hemos abierto PayPal en otra pestaña. Tus fechas AÚN NO están reservadas: se reservan cuando recibimos tu pago de {a} y te lo confirmamos por email.', wait_btn: 'Abrir PayPal para pagar {a}', wait_note: 'Si ya has pagado, no tienes que hacer nada más: te confirmaremos la reserva por email.', price_when: 'El precio se muestra al elegir tus fechas', pay_now: 'Pagar {a} ahora · PayPal o tarjeta', pay_note: 'Pagarás en la página segura de PayPal, con o sin cuenta de PayPal. Confirmamos tus fechas personalmente por email.', pay_opt: '¿Quieres asegurar tus fechas ya?', pay_opt_p: 'Opcional: paga aquí el total ({a}). Confirmaremos la disponibilidad por email; si las fechas ya no estuvieran libres, te devolvemos el importe completo.', pay_with: 'Pagar {a} con {m}', pay_ref: 'Indica tu nombre y las fechas en la nota del pago.', pay_type: 'En la página de PayPal, escribe el importe: {a}.',
       err: 'No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.', payerr: 'El pago no se ha completado. No se te ha cobrado nada. Inténtalo de nuevo o escríbenos por WhatsApp.',
       load_err: 'No hemos podido cargar el calendario. Escríbenos por WhatsApp para reservar.', wa_msg: '¡Hola! Me gustaría reservar {v} del {a} al {b}.', fine: 'Solo usamos tus datos para responderte.',
       loading: 'Cargando calendario…'
@@ -230,9 +230,9 @@
       }).join('') + '<p class="kvb-note" style="color:rgba(237,230,214,.7);margin-top:10px">' + t('pay_ref') + (L.some(function (l) { return l.url.indexOf('{amount}') < 0; }) ? ' ' + t('pay_type', { a: a }) : '') + '</p></div>';
   }
   function villaCard(k) {
-    var v = st.P.villas[k], r = range(k), price = r[0] === r[1] ? money(r[0]) : money(r[0]) + ' – ' + money(r[1]);
+    var v = st.P.villas[k];
     return '<button class="kvb-v' + (st.villa === k ? ' on' : '') + '" data-villa="' + k + '" aria-pressed="' + (st.villa === k) + '"><span class="ph" style="background-image:url(\'' + (v.photo || '') + '\')"><span class="ck">✓</span></span><span class="tx"><strong>' + esc(v.name) + '</strong><small>' + t(k === 'kali' ? 'studio' : 'onebr') + ' · ' + t('guests2') + '</small>' +
-      '<span class="pr"><b>' + price + '</b> / ' + t('night') + '</span><span class="dc">' + t('vs', { d: Math.round(st.P.discount * 100) }) + '</span></span></button>';
+      '<span class="pr">' + t('price_when') + '</span><span class="dc">' + t('vs', { d: Math.round(st.P.discount * 100) }) + '</span></span></button>';
   }
   function monthHtml(y, m) {
     var first = Date.UTC(y, m, 1) / 864e5, dow = (new Date(first * 864e5).getUTCDay() + 6) % 7, days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
@@ -258,7 +258,7 @@
     var v = st.P.villas[st.villa];
     return '<div class="kvb-card"><p class="kvb-when">' + esc(v.name) + ' · ' + fmt(st.start, { day: 'numeric', month: 'short', timeZone: 'UTC' }) + ' → ' + fmt(st.end) + '<span>' + nm(tt.n) + ' · ' + t('guests2') + '</span></p><dl class="kvb-dl">' +
       '<dt>' + t('subtotal', { n: nm(tt.n) }) + '</dt><dd>' + money(tt.regular) + '</dd><dt class="dc">' + t('disc', { d: Math.round(st.P.discount * 100) }) + '</dt><dd class="dc">−' + money(tt.save) + '</dd><dt class="tt">' + t('total') + '</dt><dd class="tt">' + money(tt.direct) + '</dd></dl>' +
-      '<div class="kvb-pay"><div><span>' + t('now') + '</span><b>' + money(tt.dep) + '</b></div><div><span>' + t('later') + '</span><b>' + money(tt.rest) + '</b></div></div></div>';
+      '<div class="kvb-pay"' + (tt.rest > 0 ? '' : ' style="grid-template-columns:1fr"') + '><div><span>' + t('now') + '</span><b>' + money(tt.dep) + '</b></div>' + (tt.rest > 0 ? '<div><span>' + t('later') + '</span><b>' + money(tt.rest) + '</b></div>' : '') + '</div></div>';
   }
   var pp = function () { return st.P && st.P.paypal && st.P.paypal.clientId; };
   function formHtml() {
@@ -346,7 +346,7 @@
         onClick: function (d, a) { return valid() ? a.resolve() : a.reject(); },
         createOrder: function (d, a) {
           var tt = totals(), v = st.P.villas[st.villa];
-          return a.order.create({ purchase_units: [{ description: 'Kali Villas deposit · ' + v.name + ' · ' + iso(st.start) + ' → ' + iso(st.end), custom_id: v.name + ' ' + iso(st.start) + ' ' + iso(st.end),
+          return a.order.create({ purchase_units: [{ description: 'Kali Villas booking · ' + v.name + ' · ' + iso(st.start) + ' → ' + iso(st.end), custom_id: v.name + ' ' + iso(st.start) + ' ' + iso(st.end),
             amount: { currency_code: st.P.currency || 'PHP', value: tt.dep.toFixed(2) } }] });
         },
         onApprove: function (d, a) {
