@@ -141,7 +141,7 @@
   }
 
   // ---- carga de datos ----
-  function get(u) { return fetch(u + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
+  function get(u, n) { return fetch(u + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }).catch(function (e) { if ((n || 0) < 2) return new Promise(function (ok) { setTimeout(ok, 700); }).then(function () { return get(u, (n || 0) + 1); }); throw e; }); }
   function load() {
     if (st.loaded) return Promise.resolve();
     return Promise.all([get('/data/pricing.json'), get('/data/availability.json').catch(function () { return null; })]).then(function (a) {
@@ -163,8 +163,10 @@
       else if (!st.villa) st.step = 1;
       if (!st.view) viewStart();
       paint();
-    }).catch(function () {
-      root.querySelector('.kvb-body').innerHTML = '<p class="kvb-load">' + t('load_err') + '</p><p class="kvb-load"><a class="kvb-btn" style="display:inline-block;text-decoration:none" href="' + WA + '">WhatsApp</a></p>';
+    }).catch(function (e) {
+      try { console.error('[kvb]', e); } catch (x) {}
+      var why = e && e.message ? String(e.message).replace(/[<>&]/g, '').slice(0, 120) : '';
+      root.querySelector('.kvb-body').innerHTML = '<p class="kvb-load">' + t('load_err') + '</p>' + (why ? '<p class="kvb-load" style="font-size:12px;opacity:.7">(' + why + ')</p>' : '') + '<p class="kvb-load"><a class="kvb-btn" style="display:inline-block;text-decoration:none" href="' + WA + '">WhatsApp</a></p>';
     });
     var b = root.querySelector('.kvb-bd'); if (b) b.addEventListener('click', close);
   }
