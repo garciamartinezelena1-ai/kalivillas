@@ -35,5 +35,16 @@
     "clientId": "",
     "_ayuda": "Pega aquí tu Client ID LIVE de PayPal (developer.paypal.com → Apps & Credentials). Vacío = el botón de pago no aparece y solo se envían solicitudes."
   },
-  "heroPhoto": "/uploads/5db401e5-d113-411a-bcae-09d26718a20d.jpg"
+  "heroPhoto": "/uploads/5db401e5-d113-411a-bcae-09d26718a20d.jpg",
+  "payLinks": [
+    {
+      "label": "PayPal",
+      "url": ""
+    },
+    {
+      "label": "Revolut",
+      "url": ""
+    }
+  ],
+  "_payLinks_ayuda": "Enlaces para que el cliente pague el 50 %. PayPal: https://www.paypal.me/TUUSUARIO/{amount}{currency}  ·  Revolut: https://revolut.me/TUTAG . Si dejas url vacío, ese botón no sale."
 }

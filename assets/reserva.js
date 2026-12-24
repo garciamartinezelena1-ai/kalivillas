@@ -18,7 +18,7 @@
       pay_h: 'Pay your deposit now', pay_p: 'Secure payment with PayPal or card. We confirm your booking personally by email.', or: 'or', req: 'Send request without paying now', send: 'Send booking request',
       req_note: 'We confirm availability and send you the payment details. You pay nothing until we confirm.', sending: 'Sending…', fill: 'Please complete your name and a valid email.',
       ok_h: 'Request received', ok_p: 'Thank you! We will reply personally, usually within a day, to confirm your dates and send the payment details.',
-      paid_h: 'Deposit received', paid_p: 'Thank you! Your payment went through. We will confirm your booking personally by email very soon.', ok_wa: 'Chat on WhatsApp', done: 'Done',
+      paid_h: 'Deposit received', paid_p: 'Thank you! Your payment went through. We will confirm your booking personally by email very soon.', ok_wa: 'Chat on WhatsApp', done: 'Done', pay_opt: 'Want to secure your dates now?', pay_opt_p: 'Optional: pay your 50% deposit of {a} here. We will confirm availability by email; if the dates are no longer available we will refund you in full.', pay_with: 'Pay {a} with {m}', pay_ref: 'Add your name and dates in the payment note.',
       err: 'We could not send your request. Please try again or message us on WhatsApp.', payerr: 'The payment did not go through. You have not been charged. Please try again or message us on WhatsApp.',
       load_err: 'We could not load the calendar. Please message us on WhatsApp to book.', wa_msg: 'Hi! I would like to book {v} from {a} to {b}.', fine: 'We only use your details to reply to you.',
       loading: 'Loading calendar…'
@@ -34,7 +34,7 @@
       pay_h: 'Paga ahora tu depósito', pay_p: 'Pago seguro con PayPal o tarjeta. Confirmamos tu reserva personalmente por email.', or: 'o', req: 'Enviar solicitud sin pagar ahora', send: 'Enviar solicitud de reserva',
       req_note: 'Confirmamos la disponibilidad y te enviamos los datos de pago. No pagas nada hasta que confirmemos.', sending: 'Enviando…', fill: 'Completa tu nombre y un email válido.',
       ok_h: 'Solicitud recibida', ok_p: '¡Gracias! Te responderemos personalmente, normalmente en un día, para confirmar tus fechas y enviarte los datos de pago.',
-      paid_h: 'Depósito recibido', paid_p: '¡Gracias! Tu pago se ha realizado. Confirmaremos tu reserva personalmente por email muy pronto.', ok_wa: 'Escribir por WhatsApp', done: 'Listo',
+      paid_h: 'Depósito recibido', paid_p: '¡Gracias! Tu pago se ha realizado. Confirmaremos tu reserva personalmente por email muy pronto.', ok_wa: 'Escribir por WhatsApp', done: 'Listo', pay_opt: '¿Quieres asegurar tus fechas ya?', pay_opt_p: 'Opcional: paga aquí tu depósito del 50 % ({a}). Confirmaremos la disponibilidad por email; si las fechas ya no estuvieran libres, te devolvemos el importe completo.', pay_with: 'Pagar {a} con {m}', pay_ref: 'Indica tu nombre y las fechas en la nota del pago.',
       err: 'No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.', payerr: 'El pago no se ha completado. No se te ha cobrado nada. Inténtalo de nuevo o escríbenos por WhatsApp.',
       load_err: 'No hemos podido cargar el calendario. Escríbenos por WhatsApp para reservar.', wa_msg: '¡Hola! Me gustaría reservar {v} del {a} al {b}.', fine: 'Solo usamos tus datos para responderte.',
       loading: 'Cargando calendario…'
@@ -124,6 +124,7 @@
     '.kvb-sep{display:flex;align-items:center;gap:12px;margin:14px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6A6A5C}.kvb-sep:before,.kvb-sep:after{content:"";flex:1;border-top:1px solid rgba(35,34,25,.12)}' +
     '.kvb-note{font-size:12px;color:#6A6A5C;margin:10px 0 0}.kvb-err{color:#b3261e;font-size:14px;margin:10px 0 0}' +
     '.kvb-done{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;min-height:100%;padding-bottom:30px}.kvb-done .tick{width:64px;height:64px;border-radius:50%;background:#A24E2C;color:#EDE6D6;display:flex;align-items:center;justify-content:center;font-size:30px}.kvb-done p{margin:0;max-width:44ch;color:#4A4A3E}' +
+    '.kvb-done .kvb-paybox p{color:rgba(237,230,214,.88);max-width:none}.kvb-done .kvb-paybox .kvb-note{color:rgba(237,230,214,.7)}' +
     '.kvb-load{padding:60px 0;text-align:center;color:#6A6A5C}' +
     '@media(max-width:880px){#kvb{padding:0}.kvb-sheet{grid-template-columns:1fr;height:100%;border-radius:0}.kvb-side{display:none}.kvb-months{grid-template-columns:1fr}.kvb-months .kvb-m+.kvb-m{display:none}.kvb-villas{grid-template-columns:1fr}.kvb-v{display:grid;grid-template-columns:120px 1fr}.kvb-v .ph{aspect-ratio:auto;height:100%;min-height:120px}.kvb-steps span:not(.on) em{display:none}.kvb-r{grid-template-columns:1fr}.kvb-foot{padding:14px 18px max(18px,env(safe-area-inset-bottom));gap:10px}.kvb-btn{padding:15px 22px;letter-spacing:.14em}.kvb-mini{white-space:nowrap;font-size:12px}.kvb-mini b{font-size:22px;margin-left:4px}.kvb-body,.kvb-top{padding-left:18px;padding-right:18px}}';
 
@@ -187,7 +188,7 @@
     if (!root || !st.P) return;
     var tt = totals(), body = '', foot = '';
     if (st.done) {
-      body = '<div class="kvb-done"><div class="tick">✓</div><h3 class="kvb-t" style="margin:0">' + t(st.done === 'paid' ? 'paid_h' : 'ok_h') + '</h3><p>' + t(st.done === 'paid' ? 'paid_p' : 'ok_p') + '</p>' +
+      body = '<div class="kvb-done"><div class="tick">✓</div><h3 class="kvb-t" style="margin:0">' + t(st.done === 'paid' ? 'paid_h' : 'ok_h') + '</h3><p>' + t(st.done === 'paid' ? 'paid_p' : 'ok_p') + '</p>' + payLinks() +
         '<div><a class="kvb-btn" style="display:inline-block;text-decoration:none" href="' + WA + '" rel="noopener">' + t('ok_wa') + '</a> <button class="kvb-btn link" data-a="close">' + t('done') + '</button></div></div>';
     } else if (st.step === 1) {
       body = '<h3 class="kvb-t">' + t('t1') + '</h3><div class="kvb-villas">' + Object.keys(st.P.villas).map(villaCard).join('') + '</div>';
@@ -203,6 +204,16 @@
       '<button class="kvb-x" data-a="close" aria-label="' + t('close') + '">×</button></div><div class="kvb-body">' + body + '</div>' + (foot && !st.done ? '<div class="kvb-foot">' + foot + '</div>' : '') + '</div></div>';
     root.setAttribute('aria-label', t('kicker') + ' · Kali Villas');
     wire();
+  }
+  function payLinks() {
+    var L = (st.P.payLinks || []).filter(function (l) { return l.url; });
+    if (st.done !== 'ok' || !L.length || !st.lastDep) return '';
+    var a = money(st.lastDep);
+    return '<div class="kvb-paybox" style="width:100%;max-width:460px"><h3>' + t('pay_opt') + '</h3><p>' + t('pay_opt_p', { a: a }) + '</p>' +
+      L.map(function (l) {
+        var u = l.url.replace('{amount}', st.lastDep).replace('{currency}', st.P.currency || 'PHP');
+        return '<a class="kvb-btn" style="display:block;text-align:center;text-decoration:none;margin-top:8px;background:#EDE6D6;color:#6E3D28" target="_blank" rel="noopener" href="' + u + '">' + t('pay_with', { a: a, m: esc(l.label) }) + '</a>';
+      }).join('') + '<p class="kvb-note" style="color:rgba(237,230,214,.7);margin-top:10px">' + t('pay_ref') + '</p></div>';
   }
   function villaCard(k) {
     var v = st.P.villas[k], r = range(k), price = r[0] === r[1] ? money(r[0]) : money(r[0]) + ' – ' + money(r[1]);
@@ -288,7 +299,7 @@
     if (st.busy) return; if (!extra && !valid()) return;
     st.busy = true; var btn = root.querySelector('#kvb-send'), err = root.querySelector('#kvb-err'); if (btn) { btn.disabled = true; btn.textContent = t('sending'); }
     return fetch(FORM_URL, { method: 'POST', body: formData(extra), headers: { Accept: 'application/json' } }).then(function (r) {
-      if (!r.ok) throw new Error('http'); st.busy = false; st.done = extra && extra.paid ? 'paid' : 'ok'; st.start = st.end = null; paint();
+      if (!r.ok) throw new Error('http'); st.busy = false; st.lastDep = totals().dep; st.done = extra && extra.paid ? 'paid' : 'ok'; st.start = st.end = null; paint();
     }).catch(function () {
       st.busy = false;
       if (extra && extra.paid) { st.done = 'paid'; paint(); return; } // el pago ya se hizo: PayPal te avisa por email
