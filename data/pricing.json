@@ -39,7 +39,7 @@
   "payLinks": [
     {
       "label": "PayPal",
-      "url": "https://www.paypal.com/qrcodes/p2pqrc/C5BYZPXTPF97J"
+      "url": "https://www.paypal.me/Elegama12/{amount}{currency}"
     }
   ],
   "_payLinks_ayuda": "Enlaces de pago del cliente (importe total). PayPal: https://www.paypal.me/TUUSUARIO/{amount}{currency}. Si dejas url vacío, ese botón no sale.",
