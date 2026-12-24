@@ -39,11 +39,7 @@
   "payLinks": [
     {
       "label": "PayPal",
-      "url": ""
-    },
-    {
-      "label": "Revolut",
-      "url": ""
+      "url": "https://www.paypal.com/qrcodes/p2pqrc/C5BYZPXTPF97J"
     }
   ],
   "_payLinks_ayuda": "Enlaces para que el cliente pague el 50 %. PayPal: https://www.paypal.me/TUUSUARIO/{amount}{currency}  ·  Revolut: https://revolut.me/TUTAG . Si dejas url vacío, ese botón no sale."
