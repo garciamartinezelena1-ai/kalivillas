@@ -294,14 +294,14 @@ def chrome_top(lang, other_path):
     return (f'<a id="kvLogo" href="{home}" aria-label="Kali Villas"><img src="{LOGO}" alt="Kali Villas" width="64" height="64"></a>'
             f'<nav id="kvNavBar" aria-label="Main"><div id="kvNav">'
             f'<a href="/#villas">Villas</a><a href="{np_("reviews", lang)}">{u["reviews"]}</a><a href="{np_("getting", lang)}">{u["getting"]}</a>'
-            f'<a href="{p}/faq/">{u["faq"]}</a><a class="keep" href="{np_("book", lang)}">{u["book_short"]}</a>'
+            f'<a href="{p}/faq/">{u["faq"]}</a><a class="keep" href="{np_("book", lang)}" data-kvb="open">{u["book_short"]}</a>'
             f'<a class="lang keep" href="{prefix(other)}{other_path}" hreflang="{other}" lang="{other}"><span style="opacity:{en_op}">EN</span> / <span style="opacity:{es_op}">ES</span></a>'
             f'</div></nav>')
 
 def chrome_bottom(lang):
     u = UI[lang]; p = prefix(lang)
     return (f'<section class="cta-band"><div class="in"><p class="kicker">{u["book"]}</p><h2>{u["cta_h_a"]} <em>{u["cta_h_b"]}</em></h2><p>{u["cta_p"]}</p>'
-            f'<a class="pill light" href="{np_("book", lang)}">{u["book_direct"]}</a><a class="pill line" href="{WA}" rel="noopener">WhatsApp</a>'
+            f'<a class="pill light" href="{np_("book", lang)}" data-kvb="open">{u["book_direct"]}</a><a class="pill line" href="{WA}" rel="noopener">WhatsApp</a>'
             f'<a class="pill line" href="{IG}" rel="noopener">Instagram</a>'
             f'<a class="pill line" href="{AIRBNB["kali"]}" rel="noopener">Airbnb · Bahay Kali</a>'
             f'<a class="pill line" href="{AIRBNB["lia"]}" rel="noopener">Airbnb · Bahay Lia</a></div></section>'
@@ -309,7 +309,7 @@ def chrome_bottom(lang):
             f'<a href="{p}/villas/bahay-kali/">Bahay Kali</a><a href="{p}/villas/bahay-lia/">Bahay Lia</a>'
             f'<a href="{np_("where", lang)}">{u["where"]}</a><a href="{p}/el-nido/">{u["around"]}</a><a href="{np_("getting", lang)}">{u["getting"]}</a>'
             f'<a href="{np_("reviews", lang)}">{u["reviews"]}</a><a href="{np_("about", lang)}">{u["about"]}</a><a href="{p}/faq/">{u["faq"]}</a></nav>'
-            f'<span>{u["foot"]} · {u["updated"]} {TODAY}</span></footer>')
+            f'<span>{u["foot"]} · {u["updated"]} {TODAY}</span></footer><script src="/assets/reserva.js" defer></script>')
 
 def cta(lang, name=None, villa=None):
     u = UI[lang]
@@ -317,7 +317,7 @@ def cta(lang, name=None, villa=None):
     from urllib.parse import quote
     wa = f'{WA}?text={quote(u["msg"].format(n=n))}'
     q = f"?villa={villa}" if villa else ""
-    return f'<a class="btn" href="{np_("book", lang)}{q}">{u["book_direct"]}</a><a class="btn ghost" href="{wa}" rel="noopener">WhatsApp</a>'
+    return f'<a class="btn" href="{np_("book", lang)}{q}" data-kvb="{villa or "open"}">{u["book_direct"]}</a><a class="btn ghost" href="{wa}" rel="noopener">WhatsApp</a>'
 
 def breadcrumb(lang, items):
     return {"@type": "BreadcrumbList", "itemListElement": [

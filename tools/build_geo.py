@@ -100,12 +100,12 @@ GETTING = {
     },
 }
 
-def page(lang, key, title, desc, graph_extra, body_main, other_path, og=None, hero=None, h1=None, extra_head="", scripts=""):
+def page(lang, key, title, desc, graph_extra, body_main, other_path, og=None, hero=None, h1=None, extra_head="", scripts="", html_attrs=""):
     path = B.NEWPATH[key][lang]
     alt = {"en": SITE + B.NEWPATH[key]["en"], "es": SITE + "/es" + B.NEWPATH[key]["es"]}
     ld = {"@context": "https://schema.org", "@graph": [B.breadcrumb(lang, [("Kali Villas", SITE + ("/" if lang == "en" else "/es/")), (title.split(" · ")[0], B.url(lang, path))])] + graph_extra}
     body = f"<body>{B.chrome_top(lang, other_path)}{body_main}{B.chrome_bottom(lang)}{scripts}</body>"
-    B.write(B.prefix(lang) + path, f'<!doctype html><html lang="{lang}">' + B.head(lang, path, title, desc, og or B.OG_IMAGE, ld, home_alt=alt, extra_head=extra_head) + body + "</html>")
+    B.write(B.prefix(lang) + path, f'<!doctype html><html lang="{lang}"{html_attrs}>' + B.head(lang, path, title, desc, og or B.OG_IMAGE, ld, home_alt=alt, extra_head=extra_head) + body + "</html>")
 
 def about_page(lang):
     t = STORY[lang]; u = B.UI[lang]
@@ -211,47 +211,9 @@ MAP_LINK = "https://maps.app.goo.gl/3ihm9UseoC2nCxtX9"
 LAT, LNG = 11.188805, 119.422586
 
 BOOK_CSS = """<style>
-.bk-steps{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:10px 28px;counter-reset:s}
+.bk-steps{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:12px 32px;counter-reset:s}
 .bk-steps li{counter-increment:s;display:flex;align-items:center;gap:12px;font-size:14px;color:#4A4A3E;max-width:300px}
 .bk-steps li:before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#A24E2C;color:#EDE6D6;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
-.bk-wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;margin-top:40px}
-@media(max-width:940px){.bk-wrap{grid-template-columns:1fr}}
-.bk-side{position:sticky;top:96px;display:grid;gap:16px}@media(max-width:940px){.bk-side{position:static}}
-.bk-card{background:#FBF8F1;border:1px solid rgba(35,34,25,.08);border-radius:22px;padding:clamp(20px,2.6vw,32px);box-shadow:0 18px 50px -28px rgba(46,30,20,.35)}
-.bk-card h2{font-size:clamp(26px,2.4vw,34px);margin:0 0 18px;font-weight:400}
-.bk-villas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px}@media(max-width:560px){.bk-villas{grid-template-columns:1fr}}
-.bk-villa{appearance:none;text-align:left;font:inherit;cursor:pointer;background:#fff;border:1.5px solid rgba(35,34,25,.1);border-radius:18px;padding:0;overflow:hidden;color:#232219;transition:transform .2s,box-shadow .2s,border-color .2s}
-.bk-villa:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(46,30,20,.5)}
-.bk-villa .ph{display:block;position:relative;aspect-ratio:16/10;background:#6E3D28 center/cover no-repeat}
-.bk-villa .chk{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:#A24E2C;color:#EDE6D6;font-style:normal;font-size:14px;display:none;align-items:center;justify-content:center}
-.bk-villa .tx{display:flex;flex-direction:column;gap:3px;padding:14px 16px 16px}
-.bk-villa strong{font:500 28px/1 'Cormorant Garamond',serif}
-.bk-villa small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6E3D28;font-weight:700}
-.bk-villa .pr{font-size:14px;color:#4A4A3E;margin-top:8px}.bk-villa .pr b{font:500 24px 'Cormorant Garamond',serif;color:#232219}
-.bk-villa .pr s{opacity:.5;font-size:13px}.bk-villa .dc{font-size:12px;color:#2d6a3e;font-weight:700}
-.bk-villa.on{border-color:#A24E2C;box-shadow:0 0 0 3px rgba(162,78,44,.16)}.bk-villa.on .chk{display:flex}
-.bk-nav{display:flex;justify-content:space-between;margin-bottom:-34px;position:relative;z-index:1}
-.bk-nav button{appearance:none;border:1px solid rgba(35,34,25,.16);background:#fff;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:16px;color:#232219}.bk-nav button:hover:not(:disabled){background:#EAD6C4}.bk-nav button:disabled{opacity:.3;cursor:default}
-.bk-months{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:700px){.bk-months{grid-template-columns:1fr}.bk-months .bk-month+.bk-month{display:none}}
-.bk-month h3{font:500 24px/1 'Cormorant Garamond',serif;text-transform:capitalize;margin:0 0 14px;text-align:center;height:38px;display:flex;align-items:center;justify-content:center}
-.bk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px 0}.bk-dow{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6A6A5C;text-align:center;padding:4px 0 8px;font-weight:700}
-.bk-day{appearance:none;border:0;background:none;font:inherit;font-size:14px;font-weight:600;aspect-ratio:1;border-radius:50%;cursor:pointer;color:#232219;position:relative}
-.bk-day:hover:not(:disabled):not(.start):not(.end){background:#EAD6C4}.bk-day:disabled{cursor:default;font-weight:400;color:rgba(35,34,25,.25)}
-.bk-day.busy:disabled{background:repeating-linear-gradient(135deg,transparent 0 4px,rgba(35,34,25,.07) 4px 5px);border-radius:8px;color:rgba(35,34,25,.35);text-decoration:line-through}
-.bk-day.mid{background:#EAD6C4;border-radius:0}.bk-day.start{background:#A24E2C;color:#EDE6D6;border-radius:50% 0 0 50%}.bk-day.end{background:#A24E2C;color:#EDE6D6;border-radius:0 50% 50% 0}.bk-day.start:not(.mid):last-child{border-radius:50%}
-.bk-legend{font-size:12px;color:#6A6A5C;margin:18px 0 0;display:flex;gap:18px;align-items:center;flex-wrap:wrap;max-width:none}.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}.sw.sel{background:#A24E2C}.sw.busy{background:rgba(35,34,25,.2)}
-.bk-muted{color:#6A6A5C;margin:0}.bk-warn{color:#b3261e;font-size:14px;margin:10px 0 0}
-.bk-when{display:flex;flex-direction:column;gap:2px;margin:0 0 16px;font:400 22px/1.2 'Cormorant Garamond',serif;color:#232219;max-width:none}.bk-when strong{font-weight:500}.bk-when span{font:600 11px 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6E3D28}
-.bk-dl{display:grid;grid-template-columns:1fr auto;gap:10px 16px;margin:0;font-size:15px;padding-top:14px;border-top:1px solid rgba(35,34,25,.1)}.bk-dl dt{color:#4A4A3E}.bk-dl dd{margin:0;text-align:right}
-.bk-dl .disc{color:#2d6a3e;font-weight:700}.bk-dl .tot{font-weight:700;color:#232219;padding-top:12px;border-top:1px solid rgba(35,34,25,.1);font-size:17px}.bk-dl dd.tot{font:500 30px/1 'Cormorant Garamond',serif}
-.bk-pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.bk-pay div{background:#EDE6D6;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}.bk-pay span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6E3D28;font-weight:700}.bk-pay b{font:500 24px 'Cormorant Garamond',serif}
-.bk-form{display:grid;gap:12px}.bk-form label{display:grid;gap:5px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#6E3D28;min-width:0}
-.bk-form input,.bk-form select,.bk-form textarea{width:100%;box-sizing:border-box;min-width:0;font:inherit;font-size:15px;letter-spacing:0;text-transform:none;font-weight:400;color:#232219;background:#fff;border:1.5px solid rgba(35,34,25,.12);border-radius:12px;padding:13px 14px}
-.bk-form input:focus,.bk-form select:focus,.bk-form textarea:focus{outline:none;border-color:#A24E2C;box-shadow:0 0 0 3px rgba(162,78,44,.14)}
-.bk-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}@media(max-width:520px){.bk-form .row{grid-template-columns:1fr}}
-.bk-form button.btn{border:0;cursor:pointer;font-family:inherit;margin:4px 0 0;padding:19px 34px}.bk-form button.btn:disabled{opacity:.4;cursor:default}
-.bk-fine{font-size:12px;color:#6A6A5C;margin:0;max-width:none}.bk-msg{font-size:14px;margin:4px 0 0;max-width:none}.bk-msg.ok{color:#2d6a3e;font-weight:600}.bk-msg.err{color:#b3261e}
-.hp{position:absolute;left:-9999px;opacity:0}
 .map{border:0;width:100%;height:380px;border-radius:18px;display:block}
 </style>"""
 
@@ -309,32 +271,16 @@ BOOK = {
 def book_page(lang):
     t = BOOK[lang]
     steps = "".join(f"<li>{e(x)}</li>" for x in t["steps"])
+    btn = "Check availability and book" if lang == "en" else "Ver disponibilidad y reservar"
     main = f"""{B.hero("Kali Villas · El Nido", e(t["h1"]))}<main>
 <section><p class="lead">{e(t["lead"])}</p><ol class="bk-steps">{steps}</ol>
-<p id="bk-loading" class="bk-muted" style="margin-top:28px">{e(t["loading"])}</p><noscript><p>{e(t["nojs"])} <a href="{B.WA}">WhatsApp</a></p></noscript></section>
-<div id="bk-app" class="bk-wrap" hidden>
-  <div class="bk-card"><h2>{e(t["h_villa"])}</h2><div id="bk-villas" class="bk-villas"></div><div id="bk-cal"></div></div>
-  <div class="bk-side">
-    <div class="bk-card"><h2>{e(t["h_sum"])}</h2><div id="bk-sum"></div></div>
-    <form id="bk-form" class="bk-card bk-form" novalidate onsubmit="return false">
-      <h2 style="margin:0 0 6px">{e(t["h_form"])}</h2>
-      <label>{e(t["name"])}<input name="name" required autocomplete="name"></label>
-      <div class="row"><label>{e(t["email"])}<input name="email" type="email" required autocomplete="email"></label><label>{e(t["wa"])}<input name="whatsapp" type="tel" autocomplete="tel"></label></div>
-      <label>{e(t["guests"])}<select name="guests" id="bk-guests"><option>1</option><option selected>2</option></select></label>
-      <label>{e(t["msg"])}<textarea name="message" rows="3"></textarea></label>
-      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" id="bk-send" type="submit" disabled>{e(t["send"])}</button>
-      <a class="btn ghost" id="bk-wa" href="{B.WA}" rel="noopener" style="text-align:center">{e(t["wa_alt"])}</a>
-      <p id="bk-result" class="bk-msg" role="status"></p>
-      <p class="bk-fine">{e(t["fine"])}</p>
-    </form>
-  </div>
-</div>
+<p style="margin-top:32px"><a class="btn" href="#reservar" data-kvb="open">{btn}</a> <a class="btn ghost" href="{B.WA}" rel="noopener">WhatsApp</a></p>
+<noscript><p>{e(t["nojs"])} <a href="{B.WA}">WhatsApp</a></p></noscript></section>
+<section><iframe class="map" src="{MAP_EMBED}" title="{e(t["map_title"])}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<p><a href="{MAP_LINK}" rel="noopener" target="_blank">{e(t["map_open"])} →</a></p></section>
 </main>"""
-    scripts = f'<script>window.KV_LANG="{lang}";window.KV_I18N={json.dumps(t["i"], ensure_ascii=False)};</script><script src="/assets/booking.js" defer></script>'
-    # el submit real lo gestiona booking.js; quitamos el return false cuando carga
     other = B.NEWPATH["book"]["es" if lang == "en" else "en"]
-    page(lang, "book", t["title"], t["desc"], [], main, other, extra_head=BOOK_CSS, scripts=scripts)
+    page(lang, "book", t["title"], t["desc"], [], main, other, extra_head=BOOK_CSS, scripts="", html_attrs=' data-kvb-auto')
 
 # ---------- home ----------
 def home_jsonld():
@@ -403,6 +349,11 @@ def patch_home():
                '    <a href="/el-nido/">El Nido</a>\n    <a href="/faq/">FAQ</a>\n    <a href="/es/" hreflang="es" lang="es">Español</a>\n  </nav>')
     s, n3 = re.subn(r'<nav aria-label="Kali Villas".*?</nav>', lambda m: new_nav, s, count=1, flags=re.S)
     assert (n1, n2, n3) == (1, 1, 1), (n1, n2, n3)
+    # reserva directa integrada: nav, CTA de portada y menú móvil abren el panel
+    s = s.replace('#kvNav a:not([href="#contacto"])', '#kvNav a:not([href="#reservar"])')
+    s = re.sub(r'<a href="#contacto"( data-cursor=""| onClick="\{\{ closeMenu \}\}")', r'<a href="#reservar"\1', s)
+    if "assets/reserva.js" not in s:
+        s = s.replace("</body>", '<script src="/assets/reserva.js" defer></script>\n</body>', 1)
     open(p, "w", encoding="utf-8").write(s)
 
 # ---------- llms ----------

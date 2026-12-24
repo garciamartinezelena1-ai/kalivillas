@@ -19,6 +19,21 @@
       "directNight": 11000
     }
   },
-  "seasons": [],
-  "_ayuda": "directNight = precio por noche que paga el cliente reservando directo. El precio 'normal' tachado se calcula como directNight / (1 - discount). Para temporadas: {\"from\":\"06-01\",\"to\":\"10-31\",\"villas\":{\"kali\":6000,\"lia\":8000}} con precios directos (fechas MM-DD)."
+  "seasons": [
+    {
+      "name": "temporada baja / low season",
+      "from": "06-01",
+      "to": "10-31",
+      "villas": {
+        "kali": 5000,
+        "lia": 7000
+      }
+    }
+  ],
+  "_ayuda": "directNight = lo que paga el cliente por noche. El precio normal tachado se calcula como directNight/(1-discount). seasons = precios directos por fechas (MM-DD) que sustituyen al base.",
+  "paypal": {
+    "clientId": "",
+    "_ayuda": "Pega aquí tu Client ID LIVE de PayPal (developer.paypal.com → Apps & Credentials). Vacío = el botón de pago no aparece y solo se envían solicitudes."
+  },
+  "heroPhoto": "/uploads/5db401e5-d113-411a-bcae-09d26718a20d.jpg"
 }
