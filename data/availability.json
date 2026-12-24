@@ -1,0 +1,14 @@
+{
+ "villas": {
+  "kali": {
+   "airbnb": [],
+   "direct": [],
+   "blocked": []
+  },
+  "lia": {
+   "airbnb": [],
+   "direct": [],
+   "blocked": []
+  }
+ }
+}

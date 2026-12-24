@@ -1,8 +1,6 @@
 # Kali Villas · https://kalivillasph.com
 User-agent: *
 Allow: /
-Disallow: /screenshots/
-Disallow: /github/
 
 # Buscadores de IA: permitidos a propósito (GEO)
 User-agent: GPTBot
