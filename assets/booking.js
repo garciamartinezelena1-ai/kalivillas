@@ -28,13 +28,13 @@
 
   // ---- precios ----
   function nightPrice(villa, day) {
-    var p = st.pricing, base = p.villas[villa].airbnbNight;
+    var p = st.pricing, base = p.villas[villa].directNight;
     var md = iso(day).slice(5);
     (p.seasons || []).forEach(function (s) {
       var inside = s.from <= s.to ? (md >= s.from && md <= s.to) : (md >= s.from || md <= s.to);
       if (inside && s.villas && s.villas[villa]) base = s.villas[villa];
     });
-    return { airbnb: base, direct: Math.round(base * (1 - p.discount)) };
+    return { airbnb: Math.round(base / (1 - p.discount)), direct: base };
   }
   function money(n) { return st.pricing.symbol + Math.round(n).toLocaleString('en-US'); }
   function f(s, o) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
@@ -54,11 +54,13 @@
   function renderVillas() {
     var box = $('#bk-villas'); box.innerHTML = '';
     Object.keys(st.pricing.villas).forEach(function (k) {
-      var v = st.pricing.villas[k], pr = Math.round(v.airbnbNight * (1 - st.pricing.discount));
+      var v = st.pricing.villas[k], pr = v.directNight, reg = Math.round(pr / (1 - st.pricing.discount));
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'bk-villa' + (st.villa === k ? ' on' : ''); b.setAttribute('aria-pressed', st.villa === k);
-      b.innerHTML = '<strong>' + v.name + '</strong><span>' + I['type_' + k] + '</span><em>' +
-        f(I.from_night, { p: money(pr) }) + ' <s>' + money(v.airbnbNight) + '</s></em>';
+      b.innerHTML = '<span class="ph" style="background-image:url(\'' + (v.photo || '') + '\')"><i class="chk" aria-hidden="true">✓</i></span>' +
+        '<span class="tx"><strong>' + v.name + '</strong><small>' + I['type_' + k] + '</small>' +
+        '<span class="pr"><b>' + money(pr) + '</b> / ' + I.night_word + ' <s>' + money(reg) + '</s></span>' +
+        '<span class="dc">' + f(I.then_direct, { d: Math.round(st.pricing.discount * 100) }) + '</span></span>';
       b.onclick = function () { st.villa = k; st.start = st.end = null; st.hint = ''; st.blocked = blockedSet(k); setView(); render(); };
       box.appendChild(b);
     });
@@ -126,13 +128,14 @@
       box.innerHTML = '<p class="bk-muted">' + (st.start ? f(I.pick_out, { d: fmtDate(st.start) }) : I.pick_dates) + '</p>' + (st.hint ? '<p class="bk-warn">' + st.hint + '</p>' : '');
       btn.disabled = true; return;
     }
-    var save = t.airbnb - t.direct;
-    box.innerHTML = '<dl class="bk-dl">' +
-      '<dt>' + I.dates + '</dt><dd>' + fmtDate(st.start) + ' → ' + fmtDate(st.end) + ' · ' + f(t.nights === 1 ? I.night : I.nights, { n: t.nights }) + '</dd>' +
-      '<dt>' + I.airbnb_total + '</dt><dd><s>' + money(t.airbnb) + '</s></dd>' +
-      '<dt>' + I.direct_total + '</dt><dd><strong>' + money(t.direct) + '</strong> <span class="bk-save">' + f(I.you_save, { s: money(save) }) + '</span></dd>' +
-      '<dt>' + I.deposit + '</dt><dd>' + money(t.deposit) + '</dd>' +
-      '<dt>' + I.on_arrival + '</dt><dd>' + money(t.rest) + '</dd></dl>';
+    var save = t.airbnb - t.direct, pct = Math.round(st.pricing.discount * 100);
+    var nightly = Math.round(t.airbnb / t.nights);
+    box.innerHTML = '<p class="bk-when"><strong>' + fmtDate(st.start) + '</strong> → <strong>' + fmtDate(st.end) + '</strong><span>' + f(t.nights === 1 ? I.night : I.nights, { n: t.nights }) + '</span></p>' +
+      '<dl class="bk-dl">' +
+      '<dt>' + money(nightly) + ' × ' + f(t.nights === 1 ? I.night : I.nights, { n: t.nights }) + '</dt><dd>' + money(t.airbnb) + '</dd>' +
+      '<dt class="disc">' + f(I.disc_label, { d: pct }) + '</dt><dd class="disc">−' + money(save) + '</dd>' +
+      '<dt class="tot">' + I.direct_total + '</dt><dd class="tot">' + money(t.direct) + '</dd></dl>' +
+      '<div class="bk-pay"><div><span>' + I.deposit + '</span><b>' + money(t.deposit) + '</b></div><div><span>' + I.on_arrival + '</span><b>' + money(t.rest) + '</b></div></div>';
     btn.disabled = false;
   }
 

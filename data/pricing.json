@@ -1,12 +1,24 @@
 {
   "currency": "PHP",
   "symbol": "₱",
-  "discount": 0.10,
+  "discount": 0.1,
   "deposit": 0.5,
   "villas": {
-    "kali": { "name": "Bahay Kali", "airbnbNight": 9000, "maxGuests": 2, "minNights": 1 },
-    "lia":  { "name": "Bahay Lia",  "airbnbNight": 11000, "maxGuests": 2, "minNights": 1 }
+    "kali": {
+      "name": "Bahay Kali",
+      "maxGuests": 2,
+      "minNights": 1,
+      "photo": "/uploads/8657a179-1397-43a1-8bf4-9c1a56780257-a6dd2cdc.jpg",
+      "directNight": 9000
+    },
+    "lia": {
+      "name": "Bahay Lia",
+      "maxGuests": 2,
+      "minNights": 1,
+      "photo": "/uploads/dqs%202025-10-18%20171644.395%205.JPG",
+      "directNight": 11000
+    }
   },
   "seasons": [],
-  "_ayuda": "airbnbNight = precio por noche en Airbnb (temporada alta). El precio directo se calcula con discount. Para añadir temporada baja, pon en seasons objetos como {\"from\":\"06-01\",\"to\":\"10-31\",\"villas\":{\"kali\":6000,\"lia\":8000}} (fechas MM-DD)."
+  "_ayuda": "directNight = precio por noche que paga el cliente reservando directo. El precio 'normal' tachado se calcula como directNight / (1 - discount). Para temporadas: {\"from\":\"06-01\",\"to\":\"10-31\",\"villas\":{\"kali\":6000,\"lia\":8000}} con precios directos (fechas MM-DD)."
 }
