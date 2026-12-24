@@ -18,7 +18,7 @@
       pay_h: 'Pay your deposit now', pay_p: 'Secure payment with PayPal or card. We confirm your booking personally by email.', or: 'or', req: 'Send request without paying now', send: 'Send booking request',
       req_note: 'We confirm availability and send you the payment details. You pay nothing until we confirm.', sending: 'Sending…', fill: 'Please complete your name and a valid email.',
       ok_h: 'Request received', ok_p: 'Thank you! We will reply personally, usually within a day, to confirm your dates and send the payment details.',
-      paid_h: 'Deposit received', paid_p: 'Thank you! Your payment went through. We will confirm your booking personally by email very soon.', ok_wa: 'Chat on WhatsApp', done: 'Done', pay_opt: 'Want to secure your dates now?', pay_opt_p: 'Optional: pay your 50% deposit of {a} here. We will confirm availability by email; if the dates are no longer available we will refund you in full.', pay_with: 'Pay {a} with {m}', pay_ref: 'Add your name and dates in the payment note.',
+      paid_h: 'Deposit received', paid_p: 'Thank you! Your payment went through. We will confirm your booking personally by email very soon.', ok_wa: 'Chat on WhatsApp', done: 'Done', pay_now: 'Pay {a} now · PayPal or card', pay_note: 'You will pay on PayPal’s secure page, with or without a PayPal account. We confirm your dates personally by email.', pay_opt: 'Want to secure your dates now?', pay_opt_p: 'Optional: pay your 50% deposit of {a} here. We will confirm availability by email; if the dates are no longer available we will refund you in full.', pay_with: 'Pay {a} with {m}', pay_ref: 'Add your name and dates in the payment note.',
       err: 'We could not send your request. Please try again or message us on WhatsApp.', payerr: 'The payment did not go through. You have not been charged. Please try again or message us on WhatsApp.',
       load_err: 'We could not load the calendar. Please message us on WhatsApp to book.', wa_msg: 'Hi! I would like to book {v} from {a} to {b}.', fine: 'We only use your details to reply to you.',
       loading: 'Loading calendar…'
@@ -34,7 +34,7 @@
       pay_h: 'Paga ahora tu depósito', pay_p: 'Pago seguro con PayPal o tarjeta. Confirmamos tu reserva personalmente por email.', or: 'o', req: 'Enviar solicitud sin pagar ahora', send: 'Enviar solicitud de reserva',
       req_note: 'Confirmamos la disponibilidad y te enviamos los datos de pago. No pagas nada hasta que confirmemos.', sending: 'Enviando…', fill: 'Completa tu nombre y un email válido.',
       ok_h: 'Solicitud recibida', ok_p: '¡Gracias! Te responderemos personalmente, normalmente en un día, para confirmar tus fechas y enviarte los datos de pago.',
-      paid_h: 'Depósito recibido', paid_p: '¡Gracias! Tu pago se ha realizado. Confirmaremos tu reserva personalmente por email muy pronto.', ok_wa: 'Escribir por WhatsApp', done: 'Listo', pay_opt: '¿Quieres asegurar tus fechas ya?', pay_opt_p: 'Opcional: paga aquí tu depósito del 50 % ({a}). Confirmaremos la disponibilidad por email; si las fechas ya no estuvieran libres, te devolvemos el importe completo.', pay_with: 'Pagar {a} con {m}', pay_ref: 'Indica tu nombre y las fechas en la nota del pago.',
+      paid_h: 'Depósito recibido', paid_p: '¡Gracias! Tu pago se ha realizado. Confirmaremos tu reserva personalmente por email muy pronto.', ok_wa: 'Escribir por WhatsApp', done: 'Listo', pay_now: 'Pagar {a} ahora · PayPal o tarjeta', pay_note: 'Pagarás en la página segura de PayPal, con o sin cuenta de PayPal. Confirmamos tus fechas personalmente por email.', pay_opt: '¿Quieres asegurar tus fechas ya?', pay_opt_p: 'Opcional: paga aquí tu depósito del 50 % ({a}). Confirmaremos la disponibilidad por email; si las fechas ya no estuvieran libres, te devolvemos el importe completo.', pay_with: 'Pagar {a} con {m}', pay_ref: 'Indica tu nombre y las fechas en la nota del pago.',
       err: 'No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.', payerr: 'El pago no se ha completado. No se te ha cobrado nada. Inténtalo de nuevo o escríbenos por WhatsApp.',
       load_err: 'No hemos podido cargar el calendario. Escríbenos por WhatsApp para reservar.', wa_msg: '¡Hola! Me gustaría reservar {v} del {a} al {b}.', fine: 'Solo usamos tus datos para responderte.',
       loading: 'Cargando calendario…'
@@ -205,13 +205,19 @@
     root.setAttribute('aria-label', t('kicker') + ' · Kali Villas');
     wire();
   }
+  function mainLink() {
+    var L = (st.P.payLinks || []).filter(function (l) { return l.url; });
+    var l = L.filter(function (x) { return /paypal/i.test(x.label); })[0] || L[0];
+    return l ? { label: l.label, url: l.url } : null;
+  }
+  function linkUrl(l, amt) { return l.url.replace('{amount}', amt).replace('{currency}', st.P.currency || 'PHP'); }
   function payLinks() {
     var L = (st.P.payLinks || []).filter(function (l) { return l.url; });
     if (st.done !== 'ok' || !L.length || !st.lastDep) return '';
     var a = money(st.lastDep);
     return '<div class="kvb-paybox" style="width:100%;max-width:460px"><h3>' + t('pay_opt') + '</h3><p>' + t('pay_opt_p', { a: a }) + '</p>' +
       L.map(function (l) {
-        var u = l.url.replace('{amount}', st.lastDep).replace('{currency}', st.P.currency || 'PHP');
+        var u = linkUrl(l, st.lastDep);
         return '<a class="kvb-btn" style="display:block;text-align:center;text-decoration:none;margin-top:8px;background:#EDE6D6;color:#6E3D28" target="_blank" rel="noopener" href="' + u + '">' + t('pay_with', { a: a, m: esc(l.label) }) + '</a>';
       }).join('') + '<p class="kvb-note" style="color:rgba(237,230,214,.7);margin-top:10px">' + t('pay_ref') + '</p></div>';
   }
@@ -252,7 +258,8 @@
       '<div class="kvb-r"><label>' + t('email') + '<input name="email" type="email" autocomplete="email" required></label><label>' + t('wa') + '<input name="whatsapp" type="tel" autocomplete="tel"></label></div>' +
       '<label>' + t('guests') + '<select name="guests"><option>1</option><option selected>2</option></select></label>' +
       '<label>' + t('msg') + '<textarea name="message" rows="2"></textarea></label><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">' +
-      (pp() ? '<div class="kvb-paybox"><h3>' + t('pay_h') + '</h3><p>' + t('pay_p') + '</p><div id="kvb-pp"></div></div><div class="kvb-sep">' + t('or') + '</div><button type="submit" class="kvb-btn ghost" style="width:100%" id="kvb-send">' + t('req') + '</button>'
+      (!pp() && mainLink() ? '<button type="button" class="kvb-btn" style="width:100%;margin-top:6px" id="kvb-payfirst">' + t('pay_now', { a: money(totals().dep) }) + '</button><p class="kvb-note" style="margin-top:8px">' + t('pay_note') + '</p><div class="kvb-sep">' + t('or') + '</div><button type="submit" class="kvb-btn ghost" style="width:100%" id="kvb-send">' + t('req') + '</button>' :
+      pp() ? '<div class="kvb-paybox"><h3>' + t('pay_h') + '</h3><p>' + t('pay_p') + '</p><div id="kvb-pp"></div></div><div class="kvb-sep">' + t('or') + '</div><button type="submit" class="kvb-btn ghost" style="width:100%" id="kvb-send">' + t('req') + '</button>'
              : '<button type="submit" class="kvb-btn" style="width:100%;margin-top:6px" id="kvb-send">' + t('send') + '</button>') +
       '<p class="kvb-note">' + t('req_note') + ' ' + t('fine') + '</p><p class="kvb-err" id="kvb-err" role="alert" hidden></p></form>';
   }
@@ -263,6 +270,12 @@
     all('[data-a]').forEach(function (b) { b.onclick = function () { act(b.getAttribute('data-a')); }; });
     all('[data-villa]').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-villa'); if (k !== st.villa) { st.villa = k; st.start = st.end = null; st.blocked = blockedSet(k); st.hint = ''; } paint(); }; });
     all('.kvb-d').forEach(function (b) { b.onclick = function () { pick(+b.getAttribute('data-d')); }; });
+    var pf = $('#kvb-payfirst');
+    if (pf) pf.onclick = function () {
+      if (!valid()) return; var l = mainLink(), dep = totals().dep, w = null;
+      try { w = window.open('about:blank', '_blank'); } catch (e) {}
+      submit({ payment_started: 'yes', pay_method: l.label, deposit_to_pay_PHP: dep }, { win: w, url: linkUrl(l, dep) });
+    };
     var f = $('#kvb-f'); if (f) { f.addEventListener('submit', function (e) { e.preventDefault(); submit(null); }); if (pp()) mountPayPal(); }
     var x = $('.kvb-x'); if (x && !st.focused) { st.focused = true; x.focus({ preventScroll: true }); }
   }
@@ -295,13 +308,13 @@
     var err = root.querySelector('#kvb-err'); if (!ok) { err.textContent = t('fill'); err.hidden = false; } else err.hidden = true;
     return ok;
   }
-  function submit(extra) {
+  function submit(extra, pay) {
     if (st.busy) return; if (!extra && !valid()) return;
     st.busy = true; var btn = root.querySelector('#kvb-send'), err = root.querySelector('#kvb-err'); if (btn) { btn.disabled = true; btn.textContent = t('sending'); }
     return fetch(FORM_URL, { method: 'POST', body: formData(extra), headers: { Accept: 'application/json' } }).then(function (r) {
-      if (!r.ok) throw new Error('http'); st.busy = false; st.lastDep = totals().dep; st.done = extra && extra.paid ? 'paid' : 'ok'; st.start = st.end = null; paint();
+      if (!r.ok) throw new Error('http'); st.busy = false; st.lastDep = totals().dep; st.done = extra && extra.paid ? 'paid' : 'ok'; st.start = st.end = null; paint(); if (pay && pay.win && !pay.win.closed) pay.win.location.href = pay.url;
     }).catch(function () {
-      st.busy = false;
+      st.busy = false; if (pay && pay.win) try { pay.win.close(); } catch (e) {}
       if (extra && extra.paid) { st.done = 'paid'; paint(); return; } // el pago ya se hizo: PayPal te avisa por email
       if (btn) { btn.disabled = false; btn.textContent = pp() ? t('req') : t('send'); } err.textContent = t('err'); err.hidden = false;
     });
