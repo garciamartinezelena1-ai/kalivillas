@@ -169,7 +169,7 @@
   function close() {
     if (!st.open) return; st.open = false; root.hidden = true;
     document.documentElement.style.overflow = ''; document.body.style.overflow = '';
-    if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {}
+    if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
   }
   function viewStart() { var d = new Date(); st.view = { y: d.getFullYear(), m: d.getMonth() }; if (st.start) { var s = new Date(st.start * 864e5); st.view = { y: s.getUTCFullYear(), m: s.getUTCMonth() }; } }
 
@@ -359,10 +359,12 @@
 
   // ---- enganches en la web ----
   function hook(e) {
-    var a = e.target.closest && e.target.closest('a[href="#reservar"],a[data-kvb]');
-    if (!a || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    var v = a.getAttribute('data-kvb') || null; setTimeout(function () { open(v === '' || v === 'open' ? null : v); }, 0);
+    try {
+      var el = e.target, a = el && el.closest ? el.closest('a[href="#reservar"],a[data-kvb]') : null;
+      if (!a || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      var v = a.getAttribute('data-kvb') || null; setTimeout(function () { try { open(v === '' || v === 'open' ? null : v); } catch (x) {} }, 0);
+    } catch (err) { /* nunca debe bloquear otros enlaces */ }
   }
   window.addEventListener('click', hook, true);
   window.kvBooking = { open: open, close: close };
