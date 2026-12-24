@@ -352,6 +352,14 @@ def patch_home():
     # reserva directa integrada: nav, CTA de portada y menú móvil abren el panel
     s = s.replace('#kvNav a:not([href="#contacto"])', '#kvNav a:not([href="#reservar"])')
     s = re.sub(r'<a href="#contacto"( data-cursor=""| onClick="\{\{ closeMenu \}\}")', r'<a href="#reservar"\1', s)
+    # botón "Reservar ahora" en la sección de contacto (junto a WhatsApp)
+    if "data-kvb-contact" not in s:
+        anchor = 'Cuéntanos tus fechas y qué villa te enamora. Te respondemos personalmente.</p>\n'
+        assert s.count(anchor) == 1
+        btn = ('      <a href="#reservar" data-cursor="" data-kvb-contact="" style="display:inline-flex;align-items:center;justify-content:center;padding:17px 30px;margin:0 12px 12px 0;'
+               'background:#A24E2C;color:#EDE6D6;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-radius:100px">Reservar ahora · −10 %</a>\n')
+        s = s.replace(anchor, anchor + btn)
+        s = s.replace("'Reservar tu estancia':'Book your stay',", "'Reservar tu estancia':'Book your stay','Reservar ahora · −10 %':'Book now · 10% off',", 1)
     if "assets/reserva.js" not in s:
         s = s.replace("</body>", '<script src="/assets/reserva.js" defer></script>\n</body>', 1)
     open(p, "w", encoding="utf-8").write(s)
