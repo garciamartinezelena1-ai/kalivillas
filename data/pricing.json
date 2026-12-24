@@ -42,5 +42,7 @@
       "url": "https://www.paypal.com/qrcodes/p2pqrc/C5BYZPXTPF97J"
     }
   ],
-  "_payLinks_ayuda": "Enlaces de pago del cliente (importe total). PayPal: https://www.paypal.me/TUUSUARIO/{amount}{currency}. Si dejas url vacío, ese botón no sale."
+  "_payLinks_ayuda": "Enlaces de pago del cliente (importe total). PayPal: https://www.paypal.me/TUUSUARIO/{amount}{currency}. Si dejas url vacío, ese botón no sale.",
+  "overrides": [],
+  "_overrides_ayuda": "Precios por fechas concretas. Pon el precio de AIRBNB por noche (el que sale en tu calendario de Airbnb); la web le resta el descuento del 10 % y muestra ese precio al cliente. 'from' y 'to' son fechas AAAA-MM-DD y 'to' se incluye. Si una fecha está en varias reglas, gana la última. Ejemplo: {\"from\":\"2026-12-20\",\"to\":\"2027-01-03\",\"airbnb\":{\"kali\":14000,\"lia\":17000},\"note\":\"Navidad\"}. Si una fecha no está aquí, se usa la temporada o el precio base."
 }

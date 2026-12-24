@@ -63,7 +63,9 @@
 
   // ---- precios: directNight es lo que paga el cliente; el "precio normal" se calcula hacia arriba ----
   function night(v, day) {
-    var P = st.P, base = P.villas[v].directNight, md = iso(day).slice(5);
+    var P = st.P, base = P.villas[v].directNight, md = iso(day).slice(5), dstr = iso(day), ov = null;
+    (P.overrides || []).forEach(function (o) { if (o.from && o.to && dstr >= o.from && dstr <= o.to && o.airbnb && o.airbnb[v]) ov = o.airbnb[v]; });
+    if (ov) return { direct: Math.round(ov * (1 - P.discount)), regular: Math.round(ov) };
     (P.seasons || []).forEach(function (s) {
       var inside = s.from <= s.to ? (md >= s.from && md <= s.to) : (md >= s.from || md <= s.to);
       if (inside && s.villas && s.villas[v]) base = s.villas[v];
