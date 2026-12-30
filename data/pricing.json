@@ -9,14 +9,14 @@
       "maxGuests": 2,
       "minNights": 1,
       "photo": "/uploads/8657a179-1397-43a1-8bf4-9c1a56780257-a6dd2cdc.jpg",
-      "directNight": 9000
+      "directNight": 8500
     },
     "lia": {
       "name": "Bahay Lia",
       "maxGuests": 2,
       "minNights": 1,
       "photo": "/uploads/dqs%202025-10-18%20171644.395%205.JPG",
-      "directNight": 11000
+      "directNight": 9700
     }
   },
   "seasons": [
