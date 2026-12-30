@@ -166,6 +166,19 @@ UI = {
     },
 }
 
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from de_content import DE_UI, DE_VILLAS, DE_GALLERY, DE_FAQ, DE_AROUND, DE_HOME
+UI["de"] = {**UI["en"], **DE_UI}
+for _k, _d in DE_VILLAS.items():
+    VILLAS[_k]["de"] = _d
+FAQ["de"] = DE_FAQ
+AROUND["de"] = DE_AROUND
+LANGS = ("en", "es", "de")
+# Páginas que existen también en alemán (el resto enlaza a la versión en inglés)
+DE_PATHS = ("/", "/villas/bahay-kali/", "/villas/bahay-lia/", "/faq/", "/el-nido/")
+OG_LOCALE = {"en": "en_US", "es": "es_ES", "de": "de_DE"}
+
 CSS = """
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#EDE6D6;color:#232219;font:16px/1.7 'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -245,16 +258,20 @@ NEWPATH = {
 }
 
 def np_(key, lang):
-    return prefix(lang) + NEWPATH[key][lang]
+    l = lang if lang in NEWPATH[key] else "en"
+    return prefix(l) + NEWPATH[key][l]
 
 def prefix(lang):
-    return "" if lang == "en" else "/es"
+    return {"en": "", "es": "/es", "de": "/de"}[lang]
 
 def url(lang, path):
     return f"{SITE}{prefix(lang)}{path}"
 
 def alt_pair(path):
-    return {"en": url("en", path), "es": url("es", path)}
+    d = {"en": url("en", path), "es": url("es", path)}
+    if path in DE_PATHS:
+        d["de"] = url("de", path)
+    return d
 
 def head(lang, path, title, desc, og_img, jsonld, home_alt=None, extra_head=""):
     alts = home_alt or alt_pair(path)
@@ -267,12 +284,13 @@ def head(lang, path, title, desc, og_img, jsonld, home_alt=None, extra_head=""):
         f'<link rel="canonical" href="{url(lang, path)}">',
         f'<link rel="alternate" hreflang="en" href="{alts["en"]}">',
         f'<link rel="alternate" hreflang="es" href="{alts["es"]}">',
+        *([f'<link rel="alternate" hreflang="de" href="{alts["de"]}">'] if alts.get("de") else []),
         f'<link rel="alternate" hreflang="x-default" href="{alts["en"]}">',
         '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
         '<meta property="og:type" content="website"><meta property="og:site_name" content="Kali Villas">',
         f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">',
         f'<meta property="og:url" content="{url(lang, path)}"><meta property="og:image" content="{og_img}">',
-        f'<meta property="og:locale" content="{"en_US" if lang == "en" else "es_ES"}">',
+        f'<meta property="og:locale" content="{OG_LOCALE[lang]}">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{og_img}">',
         '<meta name="theme-color" content="#82432B">',
@@ -290,16 +308,26 @@ def hero(kicker, h1, img=None, tag=""):
     return (f'<div class="hero" style="background-image:url(\'{img or HERO_IMG}\')"><div class="in">'
             f'<p class="kicker">{kicker}</p><h1>{h1}</h1>{tag}</div></div>')
 
+def home_url(lang):
+    return "/" if lang == "en" else prefix(lang) + "/"
+
 def chrome_top(lang, other_path):
     u = UI[lang]; p = prefix(lang)
-    other = "es" if lang == "en" else "en"
-    home = "/" if lang == "en" else "/es/"
-    en_op, es_op = ("1", ".45") if lang == "en" else (".45", "1")
+    home = home_url(lang)
+    if lang == "de":
+        sw = (f'<a class="lang keep" href="{other_path}" hreflang="en" lang="en">EN</a>'
+              f'<a class="lang keep" href="/es{other_path}" hreflang="es" lang="es">ES</a>')
+    else:
+        other = "es" if lang == "en" else "en"
+        en_op, es_op = ("1", ".45") if lang == "en" else (".45", "1")
+        sw = (f'<a class="lang keep" href="{prefix(other)}{other_path}" hreflang="{other}" lang="{other}"><span style="opacity:{en_op}">EN</span> / <span style="opacity:{es_op}">ES</span></a>')
+        if other_path in DE_PATHS:
+            sw += f'<a class="lang keep" href="/de{other_path}" hreflang="de" lang="de">DE</a>'
     return (f'<a id="kvLogo" href="{home}" aria-label="Kali Villas"><img src="{LOGO}" alt="Kali Villas" width="64" height="64"></a>'
             f'<nav id="kvNavBar" aria-label="Main"><div id="kvNav">'
             f'<a href="/#villas">Villas</a><a href="{np_("reviews", lang)}">{u["reviews"]}</a><a href="{np_("getting", lang)}">{u["getting"]}</a>'
             f'<a href="{p}/faq/">{u["faq"]}</a><a class="keep" href="{np_("book", lang)}" data-kvb="open">{u["book_short"]}</a>'
-            f'<a class="lang keep" href="{prefix(other)}{other_path}" hreflang="{other}" lang="{other}"><span style="opacity:{en_op}">EN</span> / <span style="opacity:{es_op}">ES</span></a>'
+            f'{sw}'
             f'</div></nav>')
 
 def chrome_bottom(lang):
@@ -309,7 +337,7 @@ def chrome_bottom(lang):
             f'<a class="pill line" href="{IG}" rel="noopener">Instagram</a>'
             f'<a class="pill line" href="{AIRBNB["kali"]}" rel="noopener">Airbnb · Bahay Kali</a>'
             f'<a class="pill line" href="{AIRBNB["lia"]}" rel="noopener">Airbnb · Bahay Lia</a></div></section>'
-            f'<footer class="site"><span class="brand">kali villas</span><nav><a href="{"/" if lang == "en" else "/es/"}">{u["home"]}</a>'
+            f'<footer class="site"><span class="brand">kali villas</span><nav><a href="{home_url(lang)}">{u["home"]}</a>'
             f'<a href="{p}/villas/bahay-kali/">Bahay Kali</a><a href="{p}/villas/bahay-lia/">Bahay Lia</a>'
             f'<a href="{np_("where", lang)}">{u["where"]}</a><a href="{p}/el-nido/">{u["around"]}</a><a href="{np_("getting", lang)}">{u["getting"]}</a>'
             f'<a href="{np_("reviews", lang)}">{u["reviews"]}</a><a href="{np_("about", lang)}">{u["about"]}</a><a href="{p}/faq/">{u["faq"]}</a></nav>'
@@ -346,12 +374,12 @@ def villa_page(lang, key):
          "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": f, "value": True} for f in t["features"]],
          "containedInPlace": {"@id": SITE + "/#lodging"}, "inLanguage": lang,
          "occupancy": {"@type": "QuantitativeValue", "maxValue": 2, "unitText": "guests"},
-         **({"offers": {"@type": "Offer", "url": url(lang, "/book/" if lang == "en" else "/reservar/"), "priceCurrency": PRICING.get("currency", "PHP"), "availability": "https://schema.org/InStock", "priceSpecification": {"@type": "UnitPriceSpecification", "price": PRICING["villas"][key]["directNight"], "priceCurrency": PRICING.get("currency", "PHP"), "unitText": "night"}}} if PRICING and key in PRICING.get("villas", {}) else {}),
+         **({"offers": {"@type": "Offer", "url": url("es" if lang == "es" else "en", "/reservar/" if lang == "es" else "/book/"), "priceCurrency": PRICING.get("currency", "PHP"), "availability": "https://schema.org/InStock", "priceSpecification": {"@type": "UnitPriceSpecification", "price": PRICING["villas"][key]["directNight"], "priceCurrency": PRICING.get("currency", "PHP"), "unitText": "night"}}} if PRICING and key in PRICING.get("villas", {}) else {}),
          **({"bed": {"@type": "BedDetails", "numberOfBeds": 1, "typeOfBed": "Queen"}} if key == "kali" else {"numberOfBedrooms": 1})},
         breadcrumb(lang, [("Kali Villas", SITE + "/"), (v["name"], url(lang, path))]),
     ]}
     figs = "".join(
-        f'<figure><img src="/{src}" alt="{e(v["name"] + " · " + (a_en if lang == "en" else a_es) + " · El Nido, Palawan")}" loading="lazy"></figure>'
+        f'<figure><img src="/{src}" alt="{e(v["name"] + " · " + (a_en if lang == "en" else DE_GALLERY.get(a_en, a_en) if lang == "de" else a_es) + " · El Nido, Palawan")}" loading="lazy"></figure>'
         for src, a_en, a_es in v["gallery"])
     feats = "".join(f"<li>{e(f)}</li>" for f in t["features"])
     facts = "".join(f"<tr><th scope=\"row\">{e(a)}</th><td>{e(b)}</td></tr>" for a, b in t["facts"])
@@ -399,7 +427,7 @@ def es_home():
     lang = "es"; u = UI[lang]; path = "/"
     title = "Kali Villas · Villas privadas en El Nido, Palawan"
     desc = "Dos villas privadas de diseño mediterráneo escondidas en la jungla de El Nido, Palawan. A 5 min de Lio Beach, con WiFi Starlink y jardín privado. Reserva directa."
-    alts = {"en": SITE + "/", "es": SITE + "/es/"}
+    alts = {"en": SITE + "/", "es": SITE + "/es/", "de": SITE + "/de/"}
     ld = {"@context": "https://schema.org", "@graph": [breadcrumb(lang, [("Kali Villas", SITE + "/es/")])]}
     cards = "".join(
         f'<div class="card"><p class="n">{e(VILLAS[k][lang]["type"])}</p><h3>{e(VILLAS[k]["name"])}</h3><p>{e(VILLAS[k][lang]["tagline"])}</p><p><a href="/es/villas/bahay-{k}/">Ver {e(VILLAS[k]["name"])} →</a></p></div>'
@@ -411,6 +439,20 @@ def es_home():
 <section><p><a href="/es/el-nido/">{u["around"]} →</a> · <a href="/es/faq/">{u["faq"]} →</a> · <a href="/">Ver la web completa →</a></p></section></main>{chrome_bottom(lang)}</body>"""
     write("/es", f'<!doctype html><html lang="es">' + head(lang, "/", title, desc, OG_IMAGE, ld, home_alt=alts) + body + "</html>")
 
+def de_home():
+    lang = "de"; u = UI[lang]; path = "/"; h = DE_HOME
+    alts = {"en": SITE + "/", "es": SITE + "/es/", "de": SITE + "/de/"}
+    ld = {"@context": "https://schema.org", "@graph": [breadcrumb(lang, [("Kali Villas", SITE + "/de/")])]}
+    cards = "".join(
+        f'<div class="card"><p class="n">{e(VILLAS[k][lang]["type"])}</p><h3>{e(VILLAS[k]["name"])}</h3><p>{e(VILLAS[k][lang]["tagline"])}</p><p><a href="/de/villas/bahay-{k}/">{e(VILLAS[k]["name"])} {h["see"]} →</a></p></div>'
+        for k in ("kali", "lia"))
+    body = f"""<body>{chrome_top(lang, "/")}
+<div class="hero" style="background-image:url('{VILLAS["kali"]["hero"]}')"><div class="in"><p class="kicker">{h["kicker"]}</p><h1>{h["h1"]}</h1><p class="tag">{h["tag"]}</p></div></div>
+<main><section><p class="lead">{h["lead"]}</p>{cta(lang)}</section>
+<section><h2>{u["villas"]}</h2><div class="cards">{cards}</div></section>
+<section><p><a href="/de/el-nido/">{u["around"]} →</a> · <a href="/de/faq/">{u["faq"]} →</a> · <a href="/">{h["full"]} →</a></p></section></main>{chrome_bottom(lang)}</body>"""
+    write("/de", f'<!doctype html><html lang="de">' + head(lang, "/", h["title"], h["desc"], OG_IMAGE, ld, home_alt=alts) + body + "</html>")
+
 EXTRA = []  # {"en": ruta_en, "es": ruta_es (con /es/), "pri":, "freq":}
 
 def sitemap():
@@ -419,30 +461,39 @@ def sitemap():
             if path == f"/villas/bahay-{k}/":
                 return [SITE + "/" + g[0] for g in v["gallery"]]
         return []
-    entries = [(SITE + "/", SITE + "/es/", "1.0", "weekly", [])]
+    entries = [(SITE + "/", SITE + "/es/", SITE + "/de/", "1.0", "weekly", [])]
     for pth in dict.fromkeys(pages):
-        entries.append((SITE + pth, SITE + "/es" + pth, "0.9" if "villas" in pth else "0.7", "monthly", imgs(pth)))
+        de = SITE + "/de" + pth if pth in DE_PATHS else None
+        entries.append((SITE + pth, SITE + "/es" + pth, de, "0.9" if "villas" in pth else "0.7", "monthly", imgs(pth)))
     for x in EXTRA:
-        entries.append((SITE + x["en"], SITE + x["es"], x.get("pri", "0.6"), x.get("freq", "monthly"), []))
+        entries.append((SITE + x["en"], SITE + x["es"], None, x.get("pri", "0.6"), x.get("freq", "monthly"), []))
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
-    def block(loc, en, es, pri, freq, im):
+    def block(loc, en, es, de, pri, freq, im):
         ims = "".join(f"<image:image><image:loc>{html.escape(i)}</image:loc></image:image>" for i in im)
+        dl = f'<xhtml:link rel="alternate" hreflang="de" href="{de}"/>' if de else ""
         return (f"<url><loc>{loc}</loc><lastmod>{TODAY}</lastmod><changefreq>{freq}</changefreq><priority>{pri}</priority>"
-                f'<xhtml:link rel="alternate" hreflang="en" href="{en}"/><xhtml:link rel="alternate" hreflang="es" href="{es}"/>'
+                f'<xhtml:link rel="alternate" hreflang="en" href="{en}"/><xhtml:link rel="alternate" hreflang="es" href="{es}"/>{dl}'
                 f'<xhtml:link rel="alternate" hreflang="x-default" href="{en}"/>{ims}</url>')
-    for en, es, pri, freq, im in entries:
-        xml.append(block(en, en, es, pri, freq, im)); xml.append(block(es, en, es, pri, freq, im))
+    for en, es, de, pri, freq, im in entries:
+        for loc in [en, es] + ([de] if de else []):
+            xml.append(block(loc, en, es, de, pri, freq, im))
     xml.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(xml) + "\n")
 
 if __name__ == "__main__":
-    for lang in ("en", "es"):
+    for lang in ("en", "es", "de"):
         for k in ("kali", "lia"):
             villa_page(lang, k)
         faq_page(lang); around_page(lang)
-    es_home()
+    es_home(); de_home()
+    # la portada hecha a mano (index.html) debe declarar también la versión alemana
+    _ix = os.path.join(ROOT, "index.html"); _h = open(_ix, encoding="utf-8").read()
+    if 'hreflang="de"' not in _h:
+        _h = _h.replace('<link rel="alternate" hreflang="es" href="https://kalivillasph.com/es/">', '<link rel="alternate" hreflang="es" href="https://kalivillasph.com/es/"><link rel="alternate" hreflang="de" href="https://kalivillasph.com/de/">', 1)
+        _h = _h.replace('<a href="/es/" hreflang="es" lang="es">Español</a>', '<a href="/es/" hreflang="es" lang="es">Español</a>\n    <a href="/de/" hreflang="de" lang="de">Deutsch</a>', 1)
+        open(_ix, "w", encoding="utf-8").write(_h)
     import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.modules["build_seo"] = sys.modules["__main__"]
     import build_geo; build_geo.run()
     sitemap()
