@@ -273,15 +273,16 @@ def alt_pair(path):
         d["de"] = url("de", path)
     return d
 
-def head(lang, path, title, desc, og_img, jsonld, home_alt=None, extra_head=""):
+def head(lang, path, title, desc, og_img, jsonld, home_alt=None, extra_head="", path_override=None):
     alts = home_alt or alt_pair(path)
+    _canon = (SITE + path_override) if path_override else url(lang, path)
     if isinstance(jsonld, dict) and "@graph" in jsonld:
-        jsonld["@graph"].append({"@type": "WebPage", "@id": url(lang, path) + "#webpage", "url": url(lang, path), "name": title, "description": desc, "inLanguage": lang, "dateModified": TODAY, "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#lodging"}})
+        jsonld["@graph"].append({"@type": "WebPage", "@id": _canon + "#webpage", "url": _canon, "name": title, "description": desc, "inLanguage": lang, "dateModified": TODAY, "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#lodging"}})
     tags = [
         '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{e(title)}</title>",
         f'<meta name="description" content="{e(desc)}">',
-        f'<link rel="canonical" href="{url(lang, path)}">',
+        f'<link rel="canonical" href="{_canon}">',
         f'<link rel="alternate" hreflang="en" href="{alts["en"]}">',
         f'<link rel="alternate" hreflang="es" href="{alts["es"]}">',
         *([f'<link rel="alternate" hreflang="de" href="{alts["de"]}">'] if alts.get("de") else []),
@@ -289,7 +290,7 @@ def head(lang, path, title, desc, og_img, jsonld, home_alt=None, extra_head=""):
         '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
         '<meta property="og:type" content="website"><meta property="og:site_name" content="Kali Villas">',
         f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">',
-        f'<meta property="og:url" content="{url(lang, path)}"><meta property="og:image" content="{og_img}">',
+        f'<meta property="og:url" content="{_canon}"><meta property="og:image" content="{og_img}">',
         f'<meta property="og:locale" content="{OG_LOCALE[lang]}">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{og_img}">',
@@ -311,10 +312,12 @@ def hero(kicker, h1, img=None, tag=""):
 def home_url(lang):
     return "/" if lang == "en" else prefix(lang) + "/"
 
-def chrome_top(lang, other_path):
+def chrome_top(lang, other_path, alts=None):
     u = UI[lang]; p = prefix(lang)
     home = home_url(lang)
-    if lang == "de":
+    if alts:
+        sw = "".join(f'<a class="lang keep" href="{h}" hreflang="{l}" lang="{l}">{l.upper()}</a>' for l, h in alts.items() if l != lang)
+    elif lang == "de":
         sw = (f'<a class="lang keep" href="{other_path}" hreflang="en" lang="en">EN</a>'
               f'<a class="lang keep" href="/es{other_path}" hreflang="es" lang="es">ES</a>')
     else:
@@ -417,6 +420,7 @@ def around_page(lang):
 {hero("El Nido · Palawan", u["around_h"])}<main>
 <section style="margin-top:28px"><p class="lead">{e(u["around_lead"])}</p></section>
 <section><div class="cards">{cards}</div></section>
+<section><p><a href="{GUIDE_PATH[lang]}">{GUIDE[lang]["h1"]} →</a></p></section>
 <section><h2>{u["villas"]}</h2><p><a href="{p}/villas/bahay-kali/">Bahay Kali ({e(VILLAS["kali"][lang]["type"])})</a> · <a href="{p}/villas/bahay-lia/">Bahay Lia ({e(VILLAS["lia"][lang]["type"])})</a></p>{cta(lang)}</section>
 </main>{chrome_bottom(lang)}</body>"""
     write(p + path, f'<!doctype html><html lang="{lang}">' + head(lang, path, u["around_title"], u["around_desc"], OG_IMAGE, ld) + body + "</html>")
@@ -439,6 +443,81 @@ def es_home():
 <section><p><a href="/es/el-nido/">{u["around"]} →</a> · <a href="/es/faq/">{u["faq"]} →</a> · <a href="/">Ver la web completa →</a></p></section></main>{chrome_bottom(lang)}</body>"""
     write("/es", f'<!doctype html><html lang="es">' + head(lang, "/", title, desc, OG_IMAGE, ld, home_alt=alts) + body + "</html>")
 
+
+GUIDE_PATH = {"en": "/best-time-to-visit-el-nido/", "es": "/es/mejor-epoca-para-visitar-el-nido/", "de": "/de/beste-reisezeit-el-nido/"}
+GUIDE = {
+    "en": {
+        "title": "Best time to visit El Nido, Palawan: seasons and weather | Kali Villas",
+        "desc": "When to go to El Nido: dry season, wet season and what each means for island hopping, crowds and prices. A practical guide from Kali Villas, near Lio Beach.",
+        "kicker": "El Nido · Palawan", "h1": "Best time to visit El Nido",
+        "lead": "El Nido has a dry season and a wet season. Most travel guides put the best weather for beaches and island hopping between roughly November or December and May, with February and March usually the driest. Sources disagree a little on the exact months, so treat the dates below as a guide, not a guarantee.",
+        "secs": [
+            ("Dry season: about December to May", "Expect mostly sunny days, calmer seas and the best conditions for island hopping tours A to D. It is also the busiest and most expensive time, so book your villa and your tours early."),
+            ("Wet season: about June to October", "There is more rain and storms can pass through, and boat tours may be cancelled when the sea is rough. In exchange you get fewer visitors, a very green jungle and lower prices."),
+            ("The months in between", "November and the end of the dry season can go either way. Plan some flexibility into your days and check the forecast before you book a boat trip."),
+            ("What this means at Kali Villas", "Our villas are in the jungle, 14 minutes from El Nido Town and 5 minutes from Lio Beach. Rates are lower in the low season, and booking direct is 10% below Airbnb. Write to us on WhatsApp if you would like to know what the weather has been like lately."),
+        ],
+        "faq": [("When is the best time to visit El Nido?", "Most guides recommend the dry season, from roughly November or December to May. February and March are usually the driest months."),
+                ("Is it worth going to El Nido in the rainy season?", "It can be, if you are flexible: there are fewer people and lower prices, but more rain and some boat tours may be cancelled in bad weather."),
+                ("Is El Nido busier at certain times?", "Yes. The dry season is the busiest, so book accommodation and tours early.")],
+        "cta": "See the villas", "faq_h": "Quick answers",
+    },
+    "es": {
+        "title": "Mejor época para visitar El Nido, Palawan: temporadas y clima | Kali Villas",
+        "desc": "Cuándo ir a El Nido: temporada seca, temporada de lluvias y qué significa cada una para el island hopping, la afluencia y los precios. Guía práctica de Kali Villas, cerca de Lio Beach.",
+        "kicker": "El Nido · Palawan", "h1": "Mejor época para visitar El Nido",
+        "lead": "El Nido tiene una temporada seca y una de lluvias. La mayoría de las guías sitúan el mejor tiempo para playas e island hopping entre noviembre o diciembre y mayo, con febrero y marzo como los meses más secos. Las fuentes no coinciden del todo en los meses exactos, así que tómalo como orientación y no como garantía.",
+        "secs": [
+            ("Temporada seca: de diciembre a mayo, aproximadamente", "Se esperan días soleados, mar más tranquilo y las mejores condiciones para los tours de island hopping A a D. Es también la época con más gente y más cara, así que conviene reservar villa y tours con tiempo."),
+            ("Temporada de lluvias: de junio a octubre, aproximadamente", "Llueve más, pueden pasar tormentas y los tours en barco a veces se cancelan si el mar está agitado. A cambio hay menos visitantes, la jungla está muy verde y los precios son más bajos."),
+            ("Los meses intermedios", "Noviembre y el final de la temporada seca pueden ir en un sentido o en otro. Deja margen en tus planes y mira la previsión antes de reservar una excursión en barco."),
+            ("Qué significa esto en Kali Villas", "Nuestras villas están en la jungla, a 14 minutos de El Nido Town y a 5 minutos de Lio Beach. Las tarifas son más bajas en temporada baja y reservar directo sale un 10 % por debajo de Airbnb. Escríbenos por WhatsApp si quieres saber qué tiempo ha hecho últimamente."),
+        ],
+        "faq": [("¿Cuál es la mejor época para visitar El Nido?", "La mayoría de las guías recomiendan la temporada seca, de noviembre o diciembre a mayo, más o menos. Febrero y marzo suelen ser los meses más secos."),
+                ("¿Merece la pena ir a El Nido en temporada de lluvias?", "Puede merecerla si eres flexible: hay menos gente y precios más bajos, pero llueve más y algunos tours en barco pueden cancelarse con mal tiempo."),
+                ("¿Hay épocas con más gente en El Nido?", "Sí. La temporada seca es la más concurrida, así que conviene reservar alojamiento y tours con antelación.")],
+        "cta": "Ver las villas", "faq_h": "Respuestas rápidas",
+    },
+    "de": {
+        "title": "Beste Reisezeit für El Nido, Palawan: Jahreszeiten und Wetter | Kali Villas",
+        "desc": "Wann nach El Nido reisen: Trockenzeit, Regenzeit und was beides für Island Hopping, Besucherzahlen und Preise bedeutet. Ein praktischer Leitfaden der Kali Villas, nahe Lio Beach.",
+        "kicker": "El Nido · Palawan", "h1": "Beste Reisezeit für El Nido",
+        "lead": "El Nido hat eine Trockenzeit und eine Regenzeit. Die meisten Reiseführer sehen das beste Wetter für Strand und Island Hopping etwa zwischen November oder Dezember und Mai, wobei Februar und März meist am trockensten sind. Die Quellen sind sich bei den genauen Monaten nicht ganz einig – die Angaben sind daher eine Orientierung, keine Garantie.",
+        "secs": [
+            ("Trockenzeit: etwa Dezember bis Mai", "Sie können meist sonnige Tage, ruhigere See und die besten Bedingungen für die Island-Hopping-Touren A bis D erwarten. Es ist auch die belebteste und teuerste Zeit – buchen Sie Villa und Touren daher frühzeitig."),
+            ("Regenzeit: etwa Juni bis Oktober", "Es regnet mehr, Stürme können durchziehen, und Bootstouren fallen bei rauer See manchmal aus. Dafür gibt es weniger Besucher, einen sehr grünen Dschungel und niedrigere Preise."),
+            ("Die Monate dazwischen", "November und das Ende der Trockenzeit können so oder so ausfallen. Planen Sie etwas Spielraum ein und prüfen Sie die Vorhersage, bevor Sie eine Bootstour buchen."),
+            ("Was das für die Kali Villas bedeutet", "Unsere Villen liegen im Dschungel, 14 Minuten von El Nido Town und 5 Minuten vom Lio Beach entfernt. In der Nebensaison sind die Preise niedriger, und bei Direktbuchung zahlen Sie 10 % weniger als bei Airbnb. Schreiben Sie uns per WhatsApp, wenn Sie wissen möchten, wie das Wetter zuletzt war."),
+        ],
+        "faq": [("Wann ist die beste Reisezeit für El Nido?", "Die meisten Reiseführer empfehlen die Trockenzeit, ungefähr von November oder Dezember bis Mai. Februar und März sind meist die trockensten Monate."),
+                ("Lohnt sich El Nido in der Regenzeit?", "Das kann es, wenn Sie flexibel sind: Es ist weniger los und günstiger, dafür regnet es mehr und manche Bootstouren können bei schlechtem Wetter ausfallen."),
+                ("Ist in El Nido zu bestimmten Zeiten mehr los?", "Ja. Die Trockenzeit ist am belebtesten, buchen Sie Unterkunft und Touren deshalb frühzeitig.")],
+        "cta": "Die Villen ansehen", "faq_h": "Kurze Antworten",
+    },
+}
+
+def guide_page(lang):
+    g = GUIDE[lang]; u = UI[lang]
+    path_rel = GUIDE_PATH[lang]
+    alts = {l: SITE + GUIDE_PATH[l] for l in LANGS}
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "@id": SITE + path_rel + "#article", "headline": g["h1"], "description": g["desc"], "inLanguage": lang,
+         "dateModified": TODAY, "author": {"@id": SITE + "/#lodging"}, "publisher": {"@id": SITE + "/#lodging"}, "image": OG_IMAGE},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]},
+        breadcrumb(lang, [("Kali Villas", SITE + home_url(lang)), (g["h1"], SITE + path_rel)])]}
+    secs = "".join(f"<section><h2>{e(h)}</h2><p>{e(x)}</p></section>" for h, x in g["secs"])
+    faq = "".join(f"<details{' open' if i == 0 else ''}><summary>{e(q)}</summary><p>{e(a)}</p></details>" for i, (q, a) in enumerate(g["faq"]))
+    body = f"""<body>{chrome_top(lang, path_rel, alts={l: GUIDE_PATH[l] for l in LANGS})}
+{hero(g["kicker"], e(g["h1"]))}<main>
+<section style="margin-top:28px"><p class="lead">{e(g["lead"])}</p></section>{secs}
+<section><h2>{e(g["faq_h"])}</h2>{faq}</section>
+<section><p><a href="{prefix(lang)}/villas/bahay-kali/">Bahay Kali</a> · <a href="{prefix(lang)}/villas/bahay-lia/">Bahay Lia</a> · <a href="{prefix(lang)}/el-nido/">{u["around"]}</a></p>{cta(lang)}</section>
+</main>{chrome_bottom(lang)}</body>"""
+    # la ruta de escritura ya incluye el prefijo de idioma
+    full = os.path.join(ROOT, path_rel.lstrip("/"), "index.html")
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, "w", encoding="utf-8").write(f'<!doctype html><html lang="{lang}">' + head(lang, "/", g["title"], g["desc"], OG_IMAGE, ld, home_alt=alts, path_override=path_rel) + body + "</html>")
+
 def de_home():
     lang = "de"; u = UI[lang]; path = "/"; h = DE_HOME
     alts = {"en": SITE + "/", "es": SITE + "/es/", "de": SITE + "/de/"}
@@ -453,7 +532,7 @@ def de_home():
 <section><p><a href="/de/el-nido/">{u["around"]} →</a> · <a href="/de/faq/">{u["faq"]} →</a> · <a href="/">{h["full"]} →</a></p></section></main>{chrome_bottom(lang)}</body>"""
     write("/de", f'<!doctype html><html lang="de">' + head(lang, "/", h["title"], h["desc"], OG_IMAGE, ld, home_alt=alts) + body + "</html>")
 
-EXTRA = []  # {"en": ruta_en, "es": ruta_es (con /es/), "pri":, "freq":}
+EXTRA = [{"en": GUIDE_PATH["en"], "es": GUIDE_PATH["es"], "de": GUIDE_PATH["de"], "pri": "0.7"}]  # {"en": ruta_en, "es": ruta_es (con /es/), "de": ruta_de, "pri":, "freq":}
 
 def sitemap():
     def imgs(path):
@@ -466,7 +545,7 @@ def sitemap():
         de = SITE + "/de" + pth if pth in DE_PATHS else None
         entries.append((SITE + pth, SITE + "/es" + pth, de, "0.9" if "villas" in pth else "0.7", "monthly", imgs(pth)))
     for x in EXTRA:
-        entries.append((SITE + x["en"], SITE + x["es"], None, x.get("pri", "0.6"), x.get("freq", "monthly"), []))
+        entries.append((SITE + x["en"], SITE + x["es"], (SITE + x["de"]) if x.get("de") else None, x.get("pri", "0.6"), x.get("freq", "monthly"), []))
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     def block(loc, en, es, de, pri, freq, im):
@@ -488,6 +567,8 @@ if __name__ == "__main__":
             villa_page(lang, k)
         faq_page(lang); around_page(lang)
     es_home(); de_home()
+    for _l in LANGS:
+        guide_page(_l)
     # la portada hecha a mano (index.html) debe declarar también la versión alemana
     _ix = os.path.join(ROOT, "index.html"); _h = open(_ix, encoding="utf-8").read()
     if 'hreflang="de"' not in _h:
