@@ -17,6 +17,10 @@ AIRBNB = {
 }
 OG_IMAGE = SITE + "/uploads/8657a179-1397-43a1-8bf4-9c1a56780257-a6dd2cdc.jpg"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+try:
+    PRICING = json.load(open(os.path.join(ROOT, "data", "pricing.json"), encoding="utf-8"))
+except Exception:
+    PRICING = None
 
 def img(p):
     return "/" + p
@@ -342,6 +346,7 @@ def villa_page(lang, key):
          "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": f, "value": True} for f in t["features"]],
          "containedInPlace": {"@id": SITE + "/#lodging"}, "inLanguage": lang,
          "occupancy": {"@type": "QuantitativeValue", "maxValue": 2, "unitText": "guests"},
+         **({"offers": {"@type": "Offer", "url": url(lang, "/book/" if lang == "en" else "/reservar/"), "priceCurrency": PRICING.get("currency", "PHP"), "availability": "https://schema.org/InStock", "priceSpecification": {"@type": "UnitPriceSpecification", "price": PRICING["villas"][key]["directNight"], "priceCurrency": PRICING.get("currency", "PHP"), "unitText": "night"}}} if PRICING and key in PRICING.get("villas", {}) else {}),
          **({"bed": {"@type": "BedDetails", "numberOfBeds": 1, "typeOfBed": "Queen"}} if key == "kali" else {"numberOfBedrooms": 1})},
         breadcrumb(lang, [("Kali Villas", SITE + "/"), (v["name"], url(lang, path))]),
     ]}
